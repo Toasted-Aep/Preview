@@ -1,0 +1,164 @@
+<Project Sdk="Microsoft.NET.Sdk" TreatAsLocalProperty="Platform">
+
+  <!-- The App is the only platform-specific project (x64 / ARM64). With no Platform, or AnyCPU, it defaults to x64
+       so 'dotnet build src/PreviewClone.App/PreviewClone.App.csproj' works without arguments. -->
+  <PropertyGroup>
+    <Platform Condition="'$(Platform)' == '' or '$(Platform)' == 'AnyCPU' or '$(Platform)' == 'Any CPU'">x64</Platform>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>$(PreviewCloneWindowsTfm)</TargetFramework>
+    <TargetPlatformMinVersion>$(PreviewCloneMinWindowsVersion)</TargetPlatformMinVersion>
+    <SupportedOSPlatformVersion>$(PreviewCloneMinWindowsVersion)</SupportedOSPlatformVersion>
+    <RootNamespace>PreviewClone.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
+    <Platforms>x64;ARM64</Platforms>
+    <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == '' and '$(Platform)' == 'x64'">win-x64</RuntimeIdentifier>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == '' and '$(Platform)' == 'ARM64'">win-arm64</RuntimeIdentifier>
+    <UseWinUI>true</UseWinUI>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <!-- CsWin32 source-generated P/Invokes use pointers. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- Program.cs has the entry point: a second start hands its files to the first one before any window exists. -->
+    <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
+  </PropertyGroup>
+
+  <!-- The installer package: -p:PreviewClonePackage=true, see scripts/New-InstallerPackage.ps1. It has folders of its own, so that
+       it never mixes with the App that runs from its folder. -->
+  <PropertyGroup Condition="'$(PreviewClonePackage)' == 'true'">
+    <WindowsPackageType>MSIX</WindowsPackageType>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <GenerateAppxPackageOnBuild>true</GenerateAppxPackageOnBuild>
+    <AppxPackageSigningEnabled>false</AppxPackageSigningEnabled>
+    <AppxBundle>Never</AppxBundle>
+    <AppxSymbolPackageEnabled>false</AppxSymbolPackageEnabled>
+    <UapAppxPackageBuildMode>SideloadOnly</UapAppxPackageBuildMode>
+    <OutputPath>bin\package\$(Platform)\</OutputPath>
+    <IntermediateOutputPath>obj\package\$(Platform)\</IntermediateOutputPath>
+    <PreviewClonePackageManifest Condition="'$(PreviewClonePackageManifest)' == ''">Package\Package.appxmanifest</PreviewClonePackageManifest>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(PreviewClonePackage)' == 'true'">
+    <AppxManifest Include="$(PreviewClonePackageManifest)" SubType="Designer" />
+    <Content Include="Package\Images\*.png" Link="Images\%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <!-- Libraries are AnyCPU: strip the App's Platform so every reference resolves to its AnyCPU output. -->
+  <!-- The libraries are AnyCPU. Built alone (-p:Platform=x64), the App must not hand its platform down to them. In a solution
+       build they already get Platform=AnyCPU from the solution; removing that would make a second instance of each library,
+       and both would write the same files at the same time. -->
+  <PropertyGroup Condition="'$(CurrentSolutionConfigurationContents)' == ''">
+    <_PreviewClonePropertiesToRemove>Platform</_PreviewClonePropertiesToRemove>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PreviewClone.Core\PreviewClone.Core.csproj" GlobalPropertiesToRemove="$(_PreviewClonePropertiesToRemove)" />
+    <ProjectReference Include="..\PreviewClone.Overlay\PreviewClone.Overlay.csproj" GlobalPropertiesToRemove="$(_PreviewClonePropertiesToRemove)" />
+    <ProjectReference Include="..\PreviewClone.Pdf\PreviewClone.Pdf.csproj" GlobalPropertiesToRemove="$(_PreviewClonePropertiesToRemove)" />
+    <ProjectReference Include="..\PreviewClone.Imaging\PreviewClone.Imaging.csproj" GlobalPropertiesToRemove="$(_PreviewClonePropertiesToRemove)" />
+    <ProjectReference Include="..\PreviewClone.Rendering\PreviewClone.Rendering.csproj" GlobalPropertiesToRemove="$(_PreviewClonePropertiesToRemove)" />
+    <ProjectReference Include="..\PreviewClone.Metadata\PreviewClone.Metadata.csproj" GlobalPropertiesToRemove="$(_PreviewClonePropertiesToRemove)" />
+    <ProjectReference Include="..\PreviewClone.Export\PreviewClone.Export.csproj" GlobalPropertiesToRemove="$(_PreviewClonePropertiesToRemove)" />
+    <ProjectReference Include="..\PreviewClone.Vision\PreviewClone.Vision.csproj" GlobalPropertiesToRemove="$(_PreviewClonePropertiesToRemove)" />
+    <ProjectReference Include="..\PreviewClone.Versioning\PreviewClone.Versioning.csproj" GlobalPropertiesToRemove="$(_PreviewClonePropertiesToRemove)" />
+    <ProjectReference Include="..\PreviewClone.Vault\PreviewClone.Vault.csproj" GlobalPropertiesToRemove="$(_PreviewClonePropertiesToRemove)" />
+    <ProjectReference Include="..\PreviewClone.Scene3D\PreviewClone.Scene3D.csproj" GlobalPropertiesToRemove="$(_PreviewClonePropertiesToRemove)" />
+    <ProjectReference Include="..\PreviewClone.QuickLook\PreviewClone.QuickLook.csproj" GlobalPropertiesToRemove="$(_PreviewClonePropertiesToRemove)" />
+    <ProjectReference Include="..\PreviewClone.Rendering3D\PreviewClone.Rendering3D.csproj" GlobalPropertiesToRemove="$(_PreviewClonePropertiesToRemove)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" />
+    <PackageReference Include="Microsoft.Graphics.Win2D" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="CommunityToolkit.WinUI.Controls.Sizers" />
+    <PackageReference Include="CommunityToolkit.WinUI.Controls.SettingsControls" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.Extensions.Logging" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Debug" />
+    <PackageReference Include="Microsoft.Windows.CsWin32" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- M4-DESIGN §3: the native 3D engine (Preview3DEngine.dll, OpenUSD/OpenVDB/TBB runtimes, the usd/ plugin resource tree and
+       the notices) ships for x64 only, in a '3d' subfolder next to the App (Pv3dLibrary looks in <app>/3d). ARM64 builds ship
+       no native engine: USD/VDB documents then report Scene3DEngineCapabilities.Arm64Reason. -->
+  <PropertyGroup>
+    <PreviewClone3DEngineDir>$(MSBuildThisFileDirectory)..\..\native\Preview3DEngine\bin\win-x64\</PreviewClone3DEngineDir>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(Platform)' == 'x64' and Exists('$(PreviewClone3DEngineDir)Preview3DEngine.dll')">
+    <!-- None, not Content: Content files are indexed into resources.pri, and the plugin tree's many plugInfo.json files
+         raise PRI263 (no default resource) warnings. -->
+    <None Include="$(PreviewClone3DEngineDir)**\*" Exclude="$(PreviewClone3DEngineDir)include\**"
+          Link="3d\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+
+  <!-- Licence texts of the NuGet packages, on both platforms (regenerate with scripts/Write-AppNotices.ps1 when a package
+       changes). The native 3D libraries have their own file, 3d/THIRD-PARTY-NOTICES.txt. -->
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)..\..\LICENSE.txt" Link="LICENSE.txt"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Visible="false" />
+    <None Include="$(MSBuildThisFileDirectory)..\..\THIRD-PARTY-NOTICES.txt" Link="THIRD-PARTY-NOTICES.txt"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+
+  <!-- What Quick Look shows once in its invisible window after the start (QuickLookPeekWindow.RehearseAsync). -->
+  <ItemGroup>
+    <None Update="QuickLook\Rehearsal\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- QPDF (optional, native/qpdf/<rid>/, see native/qpdf/README.md) reaches the App through PreviewClone.Pdf, which is
+       RID-agnostic and therefore lists every architecture folder. QpdfNative only probes native/qpdf/<own rid>/, so the
+       other architecture's DLLs are dead weight: keep just the folder of the RID being built. -->
+  <Target Name="_PreviewCloneKeepOwnQpdfRid" AfterTargets="GetCopyToOutputDirectoryItems" Condition="'$(RuntimeIdentifier)' != ''">
+    <PropertyGroup>
+      <_PreviewCloneQpdfPrefix>native\qpdf\</_PreviewCloneQpdfPrefix>
+      <_PreviewCloneQpdfOwnPrefix>native\qpdf\$(RuntimeIdentifier)\</_PreviewCloneQpdfOwnPrefix>
+    </PropertyGroup>
+    <ItemGroup>
+      <_SourceItemsToCopyToOutputDirectory Remove="@(_SourceItemsToCopyToOutputDirectory)"
+          Condition="$([System.String]::Copy('%(_SourceItemsToCopyToOutputDirectory.TargetPath)').StartsWith('$(_PreviewCloneQpdfPrefix)', StringComparison.OrdinalIgnoreCase)) and
+                     !$([System.String]::Copy('%(_SourceItemsToCopyToOutputDirectory.TargetPath)').StartsWith('$(_PreviewCloneQpdfOwnPrefix)', StringComparison.OrdinalIgnoreCase))" />
+      <_SourceItemsToCopyToOutputDirectoryAlways Remove="@(_SourceItemsToCopyToOutputDirectoryAlways)"
+          Condition="$([System.String]::Copy('%(_SourceItemsToCopyToOutputDirectoryAlways.TargetPath)').StartsWith('$(_PreviewCloneQpdfPrefix)', StringComparison.OrdinalIgnoreCase)) and
+                     !$([System.String]::Copy('%(_SourceItemsToCopyToOutputDirectoryAlways.TargetPath)').StartsWith('$(_PreviewCloneQpdfOwnPrefix)', StringComparison.OrdinalIgnoreCase))" />
+      <AllItemsFullPathWithTargetPath Remove="@(AllItemsFullPathWithTargetPath)"
+          Condition="$([System.String]::Copy('%(AllItemsFullPathWithTargetPath.TargetPath)').StartsWith('$(_PreviewCloneQpdfPrefix)', StringComparison.OrdinalIgnoreCase)) and
+                     !$([System.String]::Copy('%(AllItemsFullPathWithTargetPath.TargetPath)').StartsWith('$(_PreviewCloneQpdfOwnPrefix)', StringComparison.OrdinalIgnoreCase))" />
+    </ItemGroup>
+  </Target>
+
+  <!-- M3-DESIGN §0 / ARCHITECTURE §9: exactly one onnxruntime.dll. WinAppSDK 2.7 (self-contained) brings WinML's native
+       onnxruntime.dll 1.28.3 and DirectML.dll as copy-local assets of Microsoft.Windows.AI.MachineLearning; the Vision layer
+       is built and tested against Microsoft.ML.OnnxRuntime.DirectML 1.24.4 (managed binding + onnxruntime.dll +
+       onnxruntime_providers_shared.dll of the same version). The SDK would silently keep the higher file version (WinML's),
+       so the managed 1.24.4 binding would load a mismatched native runtime. The App uses no WinML API, so WinML's native
+       onnxruntime.dll is dropped before package conflict resolution (same item mechanism as WinML's own
+       _SuppressWindowsMLNativeCopyLocal) and onnxruntime.dll 1.24.4 remains. DirectML.dll stays WinML's copy: it is the
+       same 1.15.4 that Microsoft.AI.DirectML pins (whose build-only targets do not flow to the App). -->
+  <Target Name="_PreviewCloneDropWinMLOnnxRuntime" AfterTargets="ResolveLockFileCopyLocalFiles" BeforeTargets="_HandlePackageFileConflicts">
+    <ItemGroup>
+      <NativeCopyLocalItems Remove="@(NativeCopyLocalItems)"
+                            Condition="'%(NativeCopyLocalItems.NuGetPackageId)' == 'Microsoft.Windows.AI.MachineLearning' and
+                                       ('%(NativeCopyLocalItems.Filename)%(NativeCopyLocalItems.Extension)' == 'onnxruntime.dll')" />
+      <ReferenceCopyLocalPaths Remove="@(ReferenceCopyLocalPaths)"
+                               Condition="'%(ReferenceCopyLocalPaths.NuGetPackageId)' == 'Microsoft.Windows.AI.MachineLearning' and
+                                          ('%(ReferenceCopyLocalPaths.Filename)%(ReferenceCopyLocalPaths.Extension)' == 'onnxruntime.dll')" />
+    </ItemGroup>
+  </Target>
+
+  <!-- The package step collects its files on its own, so it needs the same two exceptions. -->
+  <Target Name="_PreviewClonePackageSameFiles" AfterTargets="GetPackagingOutputs">
+    <ItemGroup>
+      <PackagingOutputs Remove="@(PackagingOutputs)"
+                        Condition="'%(PackagingOutputs.TargetPath)' == 'onnxruntime.dll' and $([System.String]::Copy('%(PackagingOutputs.FullPath)').Contains('microsoft.windows.ai.machinelearning', StringComparison.OrdinalIgnoreCase))" />
+      <PackagingOutputs Remove="@(PackagingOutputs)"
+                        Condition="$([System.String]::Copy('%(PackagingOutputs.TargetPath)').StartsWith('native\qpdf\', StringComparison.OrdinalIgnoreCase)) and
+                                   !$([System.String]::Copy('%(PackagingOutputs.TargetPath)').StartsWith('native\qpdf\$(RuntimeIdentifier)\', StringComparison.OrdinalIgnoreCase))" />
+    </ItemGroup>
+  </Target>
+
+</Project>

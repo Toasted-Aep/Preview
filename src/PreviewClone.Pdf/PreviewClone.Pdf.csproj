@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Layer 3 PDF engine: PDFium (bblanchon.PDFium.Win32 binaries, own LibraryImport bindings) + optional QPDF. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>PreviewClone.Pdf</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="PreviewClone.Pdf.Tests" />
+    <!-- Repo tooling: SampleGen's verify-redaction mode reuses the raw-stream verifier (PdfRawInspector). -->
+    <InternalsVisibleTo Include="PreviewClone.SampleGen" />
+    <!-- Export.Tests' end-to-end "Export scrubs too" tests verify exported files with the same raw-stream verifier. -->
+    <InternalsVisibleTo Include="PreviewClone.Export.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PreviewClone.Core\PreviewClone.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+    <PackageReference Include="bblanchon.PDFium.Win32" GeneratePathProperty="true" />
+    <!-- DirectWrite: outlines of the text that the Helvetica of a generated appearance cannot show (TextOutlines). -->
+    <PackageReference Include="Vortice.Direct2D1" />
+  </ItemGroup>
+
+  <!-- A second copy of PDFium. When a file blocks PDFium, the other PDFs go on in this one: Windows gives it its own module
+       with its own global variables only when it is another file (see PdfiumHost). It is not loaded before that. -->
+  <ItemGroup>
+    <None Include="$(Pkgbblanchon_PDFium_Win32)\runtimes\win-x64\native\pdfium.dll"
+          Link="runtimes\win-x64\native\pdfium-spare.dll" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="$(Pkgbblanchon_PDFium_Win32)\runtimes\win-arm64\native\pdfium.dll"
+          Link="runtimes\win-arm64\native\pdfium-spare.dll" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+
+  <!-- Optional official QPDF binaries (see native/qpdf/README.md): native/qpdf/<rid>/** is copied to
+       $(OutDir)native/qpdf/<rid>/** when present, and flows to referencing projects (the App, the tests). -->
+  <PropertyGroup>
+    <PreviewCloneQpdfRoot>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', '..', 'native', 'qpdf'))</PreviewCloneQpdfRoot>
+  </PropertyGroup>
+  <ItemGroup Condition="Exists('$(PreviewCloneQpdfRoot)')">
+    <None Include="$(PreviewCloneQpdfRoot)**\*"
+          Exclude="$(PreviewCloneQpdfRoot)*.md;$(PreviewCloneQpdfRoot)_download\**"
+          Link="native\qpdf\%(RecursiveDir)%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest"
+          Visible="false" />
+  </ItemGroup>
+
+</Project>

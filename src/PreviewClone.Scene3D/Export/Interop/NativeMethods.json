@@ -1,0 +1,7 @@
+{
+  "$schema": "https://aka.ms/CsWin32.schema.json",
+  "className": "MfNative",
+  "public": false,
+  "allowMarshaling": false,
+  "emitSingleFile": false
+}

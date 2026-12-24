@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Layer 3 shared Direct3D 12 / DXGI GPU pipeline (offscreen FP16 canvas, DXC-compiled shaders). -->
+  <PropertyGroup>
+    <TargetFramework>$(PreviewCloneWindowsTfm)</TargetFramework>
+    <SupportedOSPlatformVersion>$(PreviewCloneMinWindowsVersion)</SupportedOSPlatformVersion>
+    <RootNamespace>PreviewClone.Rendering</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="PreviewClone.Rendering.Tests" />
+    <InternalsVisibleTo Include="PreviewClone.Rendering3D" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- HLSL is compiled at runtime with DXC (Vortice.Dxc + Vortice.Dxc.Native dxcompiler.dll/dxil.dll) to SM 6.0 DXIL. -->
+    <EmbeddedResource Include="Shaders\*.hlsl;Shaders\*.hlsli" LogicalName="PreviewClone.Rendering.Shaders.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PreviewClone.Core\PreviewClone.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+    <PackageReference Include="Vortice.Direct3D12" />
+    <PackageReference Include="Vortice.DXGI" />
+    <PackageReference Include="Vortice.Dxc" />
+  </ItemGroup>
+
+</Project>

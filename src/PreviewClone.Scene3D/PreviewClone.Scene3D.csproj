@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Milestone 4 managed scene layer (M4-DESIGN §4): Scene3DEngine over the native Preview3DEngine C ABI (x64), managed
+       PLY/STL/glTF importers, sessions, commands, auto-fork and 3D export. Depends only on Core (ARCHITECTURE §10). -->
+  <PropertyGroup>
+    <TargetFramework>$(PreviewCloneWindowsTfm)</TargetFramework>
+    <SupportedOSPlatformVersion>$(PreviewCloneMinWindowsVersion)</SupportedOSPlatformVersion>
+    <RootNamespace>PreviewClone.Scene3D</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="PreviewClone.Scene3D.Tests" />
+    <!-- tools/PreviewClone.SampleGen (verify-m4-exports mode) reads exported MP4/MOV and spatial HEIC back with the same readers. -->
+    <InternalsVisibleTo Include="PreviewClone.SampleGen" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PreviewClone.Core\PreviewClone.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+  </ItemGroup>
+
+  <!-- 3D export (M4-DESIGN §9): Media Foundation (IMFSinkWriter, IMFSourceReader, HEVC MFTs) through CsWin32 source-generated
+       COM structs (allowMarshaling=false, internal class MfNative). The API list lives with the export code. -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Windows.CsWin32" PrivateAssets="all" />
+    <AdditionalFiles Include="Export\Interop\NativeMethods.txt" />
+    <AdditionalFiles Include="Export\Interop\NativeMethods.json" />
+  </ItemGroup>
+
+</Project>

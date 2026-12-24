@@ -1,0 +1,4 @@
+{
+  "about": "Shown once in the invisible Quick Look window after the start, so that the first real file opens without a delay.",
+  "values": [1, true, null, "text"]
+}

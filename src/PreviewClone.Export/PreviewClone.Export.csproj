@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Layer 6 export bus. Talks to the PDF / imaging engines only through Core ports resolved from DI. -->
+  <PropertyGroup>
+    <TargetFramework>$(PreviewCloneWindowsTfm)</TargetFramework>
+    <SupportedOSPlatformVersion>$(PreviewCloneMinWindowsVersion)</SupportedOSPlatformVersion>
+    <RootNamespace>PreviewClone.Export</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="PreviewClone.Export.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PreviewClone.Core\PreviewClone.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The installer package (scripts/New-InstallerPackage.ps1). The script writes the identity of the signer into a copy. -->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
+  xmlns:uap5="http://schemas.microsoft.com/appx/manifest/uap/windows10/5"
+  xmlns:desktop6="http://schemas.microsoft.com/appx/manifest/desktop/windows10/6"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap uap3 uap5 desktop6 rescap">
+
+  <Identity Name="PreviewClone" Publisher="CN=Preview Clone" Version="0.1.0.0" />
+
+  <Properties>
+    <DisplayName>Preview Clone</DisplayName>
+    <PublisherDisplayName>Preview Clone</PublisherDisplayName>
+    <Logo>Images\StoreLogo.png</Logo>
+    <!-- Settings, saved signatures and earlier versions of documents stay in the normal AppData folders. Without this, Windows
+         would keep them inside the package, apart from those of the App run from a folder, and delete them with the App. -->
+    <desktop6:FileSystemWriteVirtualization>disabled</desktop6:FileSystemWriteVirtualization>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.22000.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="en-US" />
+  </Resources>
+
+  <Applications>
+    <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="$targetentrypoint$">
+      <!-- Windows picks the light or the dark logo from the file names (Images, altform-unplated and altform-lightunplated). -->
+      <uap:VisualElements
+        DisplayName="Preview Clone"
+        Description="A viewer and editor for PDFs, images and 3D scenes"
+        BackgroundColor="transparent"
+        Square150x150Logo="Images\Square150x150Logo.png"
+        Square44x44Logo="Images\Square44x44Logo.png" />
+      <!-- "Open with" in Explorer. The App becomes the default only when the user chooses it in Windows' settings. -->
+      <Extensions>
+        <!-- Quick Look at sign-in: off until the user switches it on in the App's settings (Hosting/SignInStart.cs). -->
+        <uap5:Extension Category="windows.startupTask">
+          <uap5:StartupTask TaskId="PreviewQuickLook" Enabled="false" DisplayName="Preview Clone Quick Look" />
+        </uap5:Extension>
+        <uap3:Extension Category="windows.fileTypeAssociation">
+          <uap3:FileTypeAssociation Name="pdf" MultiSelectModel="Player">
+            <uap:DisplayName>PDF document</uap:DisplayName>
+            <uap:SupportedFileTypes>
+              <uap:FileType>.pdf</uap:FileType>
+            </uap:SupportedFileTypes>
+          </uap3:FileTypeAssociation>
+        </uap3:Extension>
+        <uap3:Extension Category="windows.fileTypeAssociation">
+          <uap3:FileTypeAssociation Name="image" MultiSelectModel="Player">
+            <uap:DisplayName>Image</uap:DisplayName>
+            <uap:SupportedFileTypes>
+              <uap:FileType>.jpg</uap:FileType>
+              <uap:FileType>.jpeg</uap:FileType>
+              <uap:FileType>.jpe</uap:FileType>
+              <uap:FileType>.jfif</uap:FileType>
+              <uap:FileType>.png</uap:FileType>
+              <uap:FileType>.tiff</uap:FileType>
+              <uap:FileType>.tif</uap:FileType>
+              <uap:FileType>.heic</uap:FileType>
+              <uap:FileType>.heif</uap:FileType>
+              <uap:FileType>.hif</uap:FileType>
+              <uap:FileType>.avif</uap:FileType>
+              <uap:FileType>.webp</uap:FileType>
+              <uap:FileType>.jp2</uap:FileType>
+              <uap:FileType>.j2k</uap:FileType>
+              <uap:FileType>.j2c</uap:FileType>
+              <uap:FileType>.jpf</uap:FileType>
+              <uap:FileType>.jpx</uap:FileType>
+              <uap:FileType>.exr</uap:FileType>
+              <uap:FileType>.gif</uap:FileType>
+              <uap:FileType>.ico</uap:FileType>
+              <uap:FileType>.cur</uap:FileType>
+              <uap:FileType>.bmp</uap:FileType>
+              <uap:FileType>.dib</uap:FileType>
+              <uap:FileType>.psd</uap:FileType>
+              <uap:FileType>.tga</uap:FileType>
+              <uap:FileType>.icb</uap:FileType>
+              <uap:FileType>.vda</uap:FileType>
+              <uap:FileType>.vst</uap:FileType>
+              <uap:FileType>.hdr</uap:FileType>
+              <uap:FileType>.rgbe</uap:FileType>
+              <uap:FileType>.jxr</uap:FileType>
+              <uap:FileType>.wdp</uap:FileType>
+              <uap:FileType>.hdp</uap:FileType>
+              <uap:FileType>.dds</uap:FileType>
+            </uap:SupportedFileTypes>
+          </uap3:FileTypeAssociation>
+        </uap3:Extension>
+        <uap3:Extension Category="windows.fileTypeAssociation">
+          <uap3:FileTypeAssociation Name="cameraraw" MultiSelectModel="Player">
+            <uap:DisplayName>Camera RAW image</uap:DisplayName>
+            <uap:SupportedFileTypes>
+              <uap:FileType>.dng</uap:FileType>
+              <uap:FileType>.cr2</uap:FileType>
+              <uap:FileType>.cr3</uap:FileType>
+              <uap:FileType>.crw</uap:FileType>
+              <uap:FileType>.nef</uap:FileType>
+              <uap:FileType>.nrw</uap:FileType>
+              <uap:FileType>.arw</uap:FileType>
+              <uap:FileType>.srf</uap:FileType>
+              <uap:FileType>.sr2</uap:FileType>
+              <uap:FileType>.orf</uap:FileType>
+              <uap:FileType>.rw2</uap:FileType>
+              <uap:FileType>.raf</uap:FileType>
+              <uap:FileType>.pef</uap:FileType>
+              <uap:FileType>.srw</uap:FileType>
+              <uap:FileType>.raw</uap:FileType>
+              <uap:FileType>.rwl</uap:FileType>
+              <uap:FileType>.3fr</uap:FileType>
+              <uap:FileType>.erf</uap:FileType>
+              <uap:FileType>.kdc</uap:FileType>
+              <uap:FileType>.dcr</uap:FileType>
+              <uap:FileType>.mrw</uap:FileType>
+              <uap:FileType>.mos</uap:FileType>
+              <uap:FileType>.x3f</uap:FileType>
+              <uap:FileType>.iiq</uap:FileType>
+            </uap:SupportedFileTypes>
+          </uap3:FileTypeAssociation>
+        </uap3:Extension>
+        <uap3:Extension Category="windows.fileTypeAssociation">
+          <uap3:FileTypeAssociation Name="scene3d" MultiSelectModel="Player">
+            <uap:DisplayName>3D scene</uap:DisplayName>
+            <uap:SupportedFileTypes>
+              <uap:FileType>.usd</uap:FileType>
+              <uap:FileType>.usda</uap:FileType>
+              <uap:FileType>.usdc</uap:FileType>
+              <uap:FileType>.usdz</uap:FileType>
+              <uap:FileType>.ply</uap:FileType>
+              <uap:FileType>.stl</uap:FileType>
+              <uap:FileType>.vdb</uap:FileType>
+              <uap:FileType>.gltf</uap:FileType>
+              <uap:FileType>.glb</uap:FileType>
+            </uap:SupportedFileTypes>
+          </uap3:FileTypeAssociation>
+        </uap3:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+    <rescap:Capability Name="unvirtualizedResources" />
+  </Capabilities>
+</Package>

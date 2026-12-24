@@ -1,0 +1,18 @@
+{
+    "Plugins": [
+        {
+            "Info": {
+                "Types": {
+                    "Pv3dGuardResolver": {
+                        "bases": ["ArDefaultResolver"]
+                    }
+                }
+            },
+            "LibraryPath": "../Preview3DEngine.dll",
+            "Name": "pv3dGuardResolver",
+            "ResourcePath": ".",
+            "Root": ".",
+            "Type": "library"
+        }
+    ]
+}

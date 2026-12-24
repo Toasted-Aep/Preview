@@ -1,0 +1,62 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>$(PreviewCloneWindowsTfm)</TargetFramework>
+    <SupportedOSPlatformVersion>$(PreviewCloneMinWindowsVersion)</SupportedOSPlatformVersion>
+    <RootNamespace>PreviewClone.Export.Tests</RootNamespace>
+    <!-- xUnit v3 test projects are executables. -->
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <!-- The shared QpdfCheck helper calls the QPDF library through function pointers. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- global.json does not opt into the MTP "dotnet test" experience, so dotnet test runs in VSTest mode through
+         xunit.runner.visualstudio. xunit.v3 4.x (Microsoft.Testing.Platform v2) rejects the VSTest target on the .NET 10
+         SDK unless the project is not flagged as an MTP application. The test executable still works standalone. -->
+    <IsTestingPlatformApplication>false</IsTestingPlatformApplication>
+    <!-- The fakes complete synchronously; threading TestContext.Current.CancellationToken through every call adds noise only. -->
+    <NoWarn>$(NoWarn);xUnit1051</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="MetadataExtractor" />
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="xunit.runner.visualstudio">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\PreviewClone.Core\PreviewClone.Core.csproj" />
+    <ProjectReference Include="..\..\src\PreviewClone.Export\PreviewClone.Export.csproj" />
+    <!-- End-to-end only (RealPdfExportRedactionTests): the real PDF engine and scrubber behind Export's Core ports. The
+         Export library itself still depends on Core alone. -->
+    <ProjectReference Include="..\..\src\PreviewClone.Pdf\PreviewClone.Pdf.csproj" />
+    <!-- M3 end-to-end only: the real overlay scene graph (SignatureItem / FormTextItem) feeding Save and Export. -->
+    <ProjectReference Include="..\..\src\PreviewClone.Overlay\PreviewClone.Overlay.csproj" />
+    <!-- Finish step end-to-end only (MultiFrameMarkupRoundTripTests): the real WIC/Magick codecs re-decode saved GIF/TIFF frames. -->
+    <ProjectReference Include="..\..\src\PreviewClone.Imaging\PreviewClone.Imaging.csproj" />
+    <ProjectReference Include="..\..\src\PreviewClone.Versioning\PreviewClone.Versioning.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Generated encrypted PDFs and their independent QPDF check, shared with the PDF tests (EncryptedPdfExportTests). -->
+    <Compile Include="..\PreviewClone.Pdf.Tests\TestSupport\EncryptedPdfFactory.cs" Link="Shared\EncryptedPdfFactory.cs" />
+    <Compile Include="..\PreviewClone.Pdf.Tests\TestSupport\PdfByteBuilder.cs" Link="Shared\PdfByteBuilder.cs" />
+    <Compile Include="..\PreviewClone.Pdf.Tests\TestSupport\QpdfCheck.cs" Link="Shared\QpdfCheck.cs" />
+    <Compile Include="..\PreviewClone.Pdf.Tests\TestSupport\RedactionPdfs.cs" Link="Shared\RedactionPdfs.cs" />
+    <Compile Include="..\PreviewClone.Pdf.Tests\TestSupport\SecretPdfs.cs" Link="Shared\SecretPdfs.cs" />
+    <!-- Generated picture files with layers, extra channels, a video, shared with the imaging tests (FileOnlySaveTests). -->
+    <Compile Include="..\PreviewClone.Imaging.Tests\TestSupport\ContainerFiles.cs" Link="Shared\ContainerFiles.cs" />
+    <!-- The Direct2D reference pictures of text, shared with the PDF tests (TextBoxFidelityTests). -->
+    <Compile Include="..\PreviewClone.Pdf.Tests\TestSupport\DirectTextRenderer.cs" Link="Shared\DirectTextRenderer.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Milestone 3 Vision Service: tier routing (Copilot+ NPU → ONNX Runtime DirectML → CPU), model manager, OCR, segmentation,
+       flat-form detection, Live Text layers. Depends only on Core + its packages (ARCHITECTURE §9). -->
+  <PropertyGroup>
+    <TargetFramework>$(PreviewCloneWindowsTfm)</TargetFramework>
+    <SupportedOSPlatformVersion>$(PreviewCloneMinWindowsVersion)</SupportedOSPlatformVersion>
+    <RootNamespace>PreviewClone.Vision</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="PreviewClone.Vision.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PreviewClone.Core\PreviewClone.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+    <PackageReference Include="Microsoft.ML.OnnxRuntime.DirectML" />
+    <!-- Tier 1 (Copilot+ NPU) Windows AI projections, compile-time only: no build targets (no bootstrapper/auto-initializer)
+         and nothing flows to consumers. The App gets the runtime through Microsoft.WindowsAppSDK 2.7.0 (which depends on
+         exactly this package version); processes without it (tests) report Tier 1 as Unavailable. -->
+    <PackageReference Include="Microsoft.WindowsAppSDK.AI" IncludeAssets="compile" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Models\models.catalog.json" LogicalName="PreviewClone.Vision.models.catalog.json" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Smoke-test fixture generator: writes artifacts/samples/{sample.pdf, sample.jpg, sample.png, sample.gif} and the M2
+       samples {m2-dark-reference.pdf, m2-glass-long.pdf, m2-photo.jpg, m2-ultrahdr.jpg} and the M3 samples
+       {m3-scanned.pdf, m3-text-photo.png, m3-product.jpg/.png, m3-flat-form.pdf, m3-acroform.pdf, m3-tagged.pdf,
+       m3-signature-photo.png}
+       through the project's own engines; '- -m4 [outputDir] [nativeDir]' writes the M4 3D samples (M4Samples.cs). Not part of PreviewClone.slnx (tooling only).
+       Usage: dotnet run -project tools/PreviewClone.SampleGen [outputDir] -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>$(PreviewCloneWindowsTfm)</TargetFramework>
+    <SupportedOSPlatformVersion>$(PreviewCloneMinWindowsVersion)</SupportedOSPlatformVersion>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\PreviewClone.Core\PreviewClone.Core.csproj" />
+    <ProjectReference Include="..\..\src\PreviewClone.Pdf\PreviewClone.Pdf.csproj" />
+    <ProjectReference Include="..\..\src\PreviewClone.Imaging\PreviewClone.Imaging.csproj" />
+    <ProjectReference Include="..\..\src\PreviewClone.Overlay\PreviewClone.Overlay.csproj" />
+    <!-- The verify-export mode drives the export bus end to end ("Export scrubs too", M2-DESIGN §4). -->
+    <ProjectReference Include="..\..\src\PreviewClone.Export\PreviewClone.Export.csproj" />
+    <!-- The verify-m3 mode runs the M3 end-to-end checks through the App's composition (OCR, cutout, alt text, AutoFill). -->
+    <ProjectReference Include="..\..\src\PreviewClone.Metadata\PreviewClone.Metadata.csproj" />
+    <ProjectReference Include="..\..\src\PreviewClone.Vision\PreviewClone.Vision.csproj" />
+    <!-- The M4 mode writes the Milestone 4 3D samples and verifies them through the scene layer (native engine on x64). -->
+    <ProjectReference Include="..\..\src\PreviewClone.Scene3D\PreviewClone.Scene3D.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.Extensions.Logging" />
+  </ItemGroup>
+
+  <!-- M3: the synthetic signature photo reuses the Vault test generator (perspective camera, uneven light, specks). -->
+  <ItemGroup>
+    <Compile Include="..\..\tests\PreviewClone.Vault.Tests\TestSupport\PhotoRenderer.cs" Link="Linked\PhotoRenderer.cs" />
+    <Compile Include="..\..\tests\PreviewClone.Vault.Tests\TestSupport\SyntheticSignature.cs" Link="Linked\SyntheticSignature.cs" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Milestone 4 3D renderers (M4-DESIGN §5): D3D12 PBR, Gaussian-splat compute rasteriser, volume ray-march, OpenUSD Storm
+       frames, DXR path tracer + managed CPU fallback. Draws into the shared FP16 canvas through Rendering's public seam
+       (D3D12DeviceProvider.SharedDevice, HlslCompiler, ICanvasContentSource). Depends on Core + Rendering (ARCHITECTURE §10). -->
+  <PropertyGroup>
+    <TargetFramework>$(PreviewCloneWindowsTfm)</TargetFramework>
+    <SupportedOSPlatformVersion>$(PreviewCloneMinWindowsVersion)</SupportedOSPlatformVersion>
+    <RootNamespace>PreviewClone.Rendering3D</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="PreviewClone.Rendering3D.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Shaders\*.hlsl;Shaders\*.hlsli" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PreviewClone.Core\PreviewClone.Core.csproj" />
+    <ProjectReference Include="..\PreviewClone.Rendering\PreviewClone.Rendering.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+    <PackageReference Include="Vortice.Direct3D12" />
+    <PackageReference Include="Vortice.DXGI" />
+    <PackageReference Include="Vortice.Dxc" />
+  </ItemGroup>
+
+</Project>

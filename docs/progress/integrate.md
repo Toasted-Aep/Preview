@@ -1,0 +1,25 @@
+# Integrate progress (layer key: integrate)
+
+## Checklist
+- [x] 1a Core: IAlphaGuardrail.Evaluate(doc, op, introducesTransparency) default method (ImageEditService uses it); DecodedImage.HasGainMap init prop (Imaging sets it). ARCHITECTURE synced. App Save no longer pre-prompts PNG for opaque formats: catches Export.AlphaGuardrailException. Deferred (reasons in report): FrameIds, encode metadata carry, ExportFormatInfo encryption caps, Revert password, overlay raster port.
+- [x] 1b VersionOverride -> Directory.Packages.props (none exist; nothing to move)
+- [x] 2a BatchActionCatalog.Find normalises names ('Rotate Left'=='RotateLeft') and routes per document to the first applicable DI action, else built-in (DispatchingAction). Win2DOverlayPresenterFactory registered in App.xaml.cs.
+- [x] 2b Overlay/Win2DOverlayPresenter.cs written + builds (draw items/preview/chrome/region ants; ToolController input via CanvasHost AddHandler handledEventsToo; inline TextBox edit; text markup via PDF char index). IOverlayHost gained InputElement/SetOverlayInputActive/SetCursor/RevealPage. Verified on screen (session 2): rect on PDF + blue handles, corner-handle resize, curved arrow on JPEG with green handles, oval on PNG, Ctrl+Z/Ctrl+Y undo/redo, title shows Edited.
+- [x] 3 Clean build (session 2): rm bin/obj, restore, build slnx 0 err/0 warn (1st pass transient CS2012 lock by Defender/VBCSCompiler, retry clean; verified only one Core project instance), test slnx all pass (Core 533, Overlay 78, Export 29, Pdf 38, Rendering 25, Metadata 23, Imaging 93+1 skip), ARM64 App build OK. Re-run at end after edits.
+- [x] 4a Samples: tools/PreviewClone.SampleGen (not in slnx; `dotnet run --project tools/PreviewClone.SampleGen -- artifacts/samples`) writes+verifies sample.pdf (3p, text, outline), sample.jpg, sample.png (alpha disc), sample.gif (3 frames).
+- [x] 4 Smoke: empty OK, PDF OK, 3 images OK after fix (crash 0xC000027B: image mapper requested before layout -> ImageCoordinateMapper threw in presenter.SetDocument, escaped async void OnLaunched. Fixed: GetMapper null until ImagePlacement non-empty; CanvasHost calls overlay SetDocument after Relayout inside try; OnLaunched startup open guarded). Diagnostics: env PREVIEWCLONE_FIRSTCHANCE=1 logs first-chance exceptions with stacks. Capture-App.ps1 now polls 20 s, closes gracefully, reports log WRN/ERR. Rendering: denied ClearRenderTargetViewMismatchingClearValue debug message (per-frame log spam).
+- [x] 4c Markup on screen: --tool=<MarkupTool|MarkupShape> test switch; Capture-App.ps1 -Drags "x1,y1,x2,y2;..." (window fractions; makes window topmost first, else input goes to whatever is in front) -Keys "^z". Screens: markup-pdf-rect, markup-pdf-resize, markup-image-curvedarrow, markup-image-undo, markup-image-redo. Env PREVIEWCLONE_LOGLEVEL=Debug traces overlay presses.
+- [x] 4b Visual parity: parity-pdf-light, parity-pdf-dark-toc, parity-pdf-light-sidebarmenu (opened by -Drags click on the pill + -Screen), parity-pdf-dark-viewmenu (-ExpandMenu View needs a focusing click first: -Drags "0.95,0.9,0.95,0.9"). All 7 s10 checks pass; diffs = menu rows ~26-29 DIP vs 24, no View-menu leading icons, light-theme checkmark grey, small arrowheads at default stroke, system accent (purple-blue here).
+- [x] 1c Core port IOverlayRasterizer (ARCHITECTURE synced): App Win2DOverlayRasterizer (offscreen shared CanvasDevice, tiles <=4096, reuses presenter DrawPrimitive) registered; Export ExportService + DocumentPersistenceService take it optionally (OverlayComposite) -> image markup burned into saved/exported pixels; verified on screen (oval on PNG + Ctrl+S -> red pixels in file). Test Save_Image_BurnsMarkupInThroughRasterizer... added.
+- [x] Fix: DocumentPersistenceService mutated the document (MarkSaved/FilePath/Revert payload) on a threadpool thread (ConfigureAwait(false)) -> RPC_E_WRONG_THREAD in App on Ctrl+S; those awaits now ConfigureAwait(true).
+- [x] Final verification (session 2 end state): clean rm bin/obj + restore + build slnx -> 1st pass CS2012 (Export obj dll locked by Microsoft Defender real-time scan; reproducible on fully clean builds, single project instance verified), retry after 15 s -> 0 errors 0 warnings; test slnx all pass (Core 533, Overlay 78, Export 30, Pdf 38, Rendering 25, Metadata 23, Imaging 93+1 skip HEIC encode); ARM64 App build OK; final smoke empty/PDF/3 images clean logs.
+- [x] 5 Report
+
+## Next step
+Done. Remaining: see report remainingIssues (Defender lock on clean builds, deferred Core requests, menu row height, arrowhead size, multi-frame markup only on frame 0).
+
+## Gotchas
+- Capture-App.ps1 via `powershell -File`: array params arrive comma-joined; the script splits -Files/-Extra on "," and -Drags on ";".
+- SetForegroundWindow from the script often fails (foreground lock): input then goes to the window in front. -Drags makes the app topmost; a click gives it keyboard focus (needed for -Keys / -ExpandMenu).
+- Edited docs show the save sheet on close: the script then force-stops (expected, "STOPPED (forced)").
+- Image markup must start inside the image bounds (ToolController ignores presses outside the page/image).

@@ -1,0 +1,122 @@
+<Solution>
+  <Configurations>
+    <BuildType Name="Debug" />
+    <BuildType Name="Release" />
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="ARM64" />
+  </Configurations>
+  <Folder Name="/src/">
+    <Project Path="src/PreviewClone.App/PreviewClone.App.csproj">
+      <Platform Solution="*|Any CPU" Project="x64" />
+      <Platform Solution="*|x64" Project="x64" />
+      <Platform Solution="*|ARM64" Project="ARM64" />
+    </Project>
+    <Project Path="src/PreviewClone.Core/PreviewClone.Core.csproj">
+      <Platform Solution="*|x64" Project="Any CPU" />
+      <Platform Solution="*|ARM64" Project="Any CPU" />
+    </Project>
+    <Project Path="src/PreviewClone.Export/PreviewClone.Export.csproj">
+      <Platform Solution="*|x64" Project="Any CPU" />
+      <Platform Solution="*|ARM64" Project="Any CPU" />
+    </Project>
+    <Project Path="src/PreviewClone.Imaging/PreviewClone.Imaging.csproj">
+      <Platform Solution="*|x64" Project="Any CPU" />
+      <Platform Solution="*|ARM64" Project="Any CPU" />
+    </Project>
+    <Project Path="src/PreviewClone.Metadata/PreviewClone.Metadata.csproj">
+      <Platform Solution="*|x64" Project="Any CPU" />
+      <Platform Solution="*|ARM64" Project="Any CPU" />
+    </Project>
+    <Project Path="src/PreviewClone.Overlay/PreviewClone.Overlay.csproj">
+      <Platform Solution="*|x64" Project="Any CPU" />
+      <Platform Solution="*|ARM64" Project="Any CPU" />
+    </Project>
+    <Project Path="src/PreviewClone.Pdf/PreviewClone.Pdf.csproj">
+      <Platform Solution="*|x64" Project="Any CPU" />
+      <Platform Solution="*|ARM64" Project="Any CPU" />
+    </Project>
+    <Project Path="src/PreviewClone.QuickLook/PreviewClone.QuickLook.csproj">
+      <Platform Solution="*|x64" Project="Any CPU" />
+      <Platform Solution="*|ARM64" Project="Any CPU" />
+    </Project>
+    <Project Path="src/PreviewClone.Rendering/PreviewClone.Rendering.csproj">
+      <Platform Solution="*|x64" Project="Any CPU" />
+      <Platform Solution="*|ARM64" Project="Any CPU" />
+    </Project>
+    <Project Path="src/PreviewClone.Rendering3D/PreviewClone.Rendering3D.csproj">
+      <Platform Solution="*|x64" Project="Any CPU" />
+      <Platform Solution="*|ARM64" Project="Any CPU" />
+    </Project>
+    <Project Path="src/PreviewClone.Scene3D/PreviewClone.Scene3D.csproj">
+      <Platform Solution="*|x64" Project="Any CPU" />
+      <Platform Solution="*|ARM64" Project="Any CPU" />
+    </Project>
+    <Project Path="src/PreviewClone.Vault/PreviewClone.Vault.csproj">
+      <Platform Solution="*|x64" Project="Any CPU" />
+      <Platform Solution="*|ARM64" Project="Any CPU" />
+    </Project>
+    <Project Path="src/PreviewClone.Versioning/PreviewClone.Versioning.csproj">
+      <Platform Solution="*|x64" Project="Any CPU" />
+      <Platform Solution="*|ARM64" Project="Any CPU" />
+    </Project>
+    <Project Path="src/PreviewClone.Vision/PreviewClone.Vision.csproj">
+      <Platform Solution="*|x64" Project="Any CPU" />
+      <Platform Solution="*|ARM64" Project="Any CPU" />
+    </Project>
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PreviewClone.Core.Tests/PreviewClone.Core.Tests.csproj">
+      <Platform Solution="*|x64" Project="Any CPU" />
+      <Platform Solution="*|ARM64" Project="Any CPU" />
+    </Project>
+    <Project Path="tests/PreviewClone.Export.Tests/PreviewClone.Export.Tests.csproj">
+      <Platform Solution="*|x64" Project="Any CPU" />
+      <Platform Solution="*|ARM64" Project="Any CPU" />
+    </Project>
+    <Project Path="tests/PreviewClone.Imaging.Tests/PreviewClone.Imaging.Tests.csproj">
+      <Platform Solution="*|x64" Project="Any CPU" />
+      <Platform Solution="*|ARM64" Project="Any CPU" />
+    </Project>
+    <Project Path="tests/PreviewClone.Metadata.Tests/PreviewClone.Metadata.Tests.csproj">
+      <Platform Solution="*|x64" Project="Any CPU" />
+      <Platform Solution="*|ARM64" Project="Any CPU" />
+    </Project>
+    <Project Path="tests/PreviewClone.Overlay.Tests/PreviewClone.Overlay.Tests.csproj">
+      <Platform Solution="*|x64" Project="Any CPU" />
+      <Platform Solution="*|ARM64" Project="Any CPU" />
+    </Project>
+    <Project Path="tests/PreviewClone.Pdf.Tests/PreviewClone.Pdf.Tests.csproj">
+      <Platform Solution="*|x64" Project="Any CPU" />
+      <Platform Solution="*|ARM64" Project="Any CPU" />
+    </Project>
+    <Project Path="tests/PreviewClone.QuickLook.Tests/PreviewClone.QuickLook.Tests.csproj">
+      <Platform Solution="*|x64" Project="Any CPU" />
+      <Platform Solution="*|ARM64" Project="Any CPU" />
+    </Project>
+    <Project Path="tests/PreviewClone.Rendering.Tests/PreviewClone.Rendering.Tests.csproj">
+      <Platform Solution="*|x64" Project="Any CPU" />
+      <Platform Solution="*|ARM64" Project="Any CPU" />
+    </Project>
+    <Project Path="tests/PreviewClone.Rendering3D.Tests/PreviewClone.Rendering3D.Tests.csproj">
+      <Platform Solution="*|x64" Project="Any CPU" />
+      <Platform Solution="*|ARM64" Project="Any CPU" />
+    </Project>
+    <Project Path="tests/PreviewClone.Scene3D.Tests/PreviewClone.Scene3D.Tests.csproj">
+      <Platform Solution="*|x64" Project="Any CPU" />
+      <Platform Solution="*|ARM64" Project="Any CPU" />
+    </Project>
+    <Project Path="tests/PreviewClone.Vault.Tests/PreviewClone.Vault.Tests.csproj">
+      <Platform Solution="*|x64" Project="Any CPU" />
+      <Platform Solution="*|ARM64" Project="Any CPU" />
+    </Project>
+    <Project Path="tests/PreviewClone.Versioning.Tests/PreviewClone.Versioning.Tests.csproj">
+      <Platform Solution="*|x64" Project="Any CPU" />
+      <Platform Solution="*|ARM64" Project="Any CPU" />
+    </Project>
+    <Project Path="tests/PreviewClone.Vision.Tests/PreviewClone.Vision.Tests.csproj">
+      <Platform Solution="*|x64" Project="Any CPU" />
+      <Platform Solution="*|ARM64" Project="Any CPU" />
+    </Project>
+  </Folder>
+</Solution>

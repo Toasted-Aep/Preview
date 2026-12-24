@@ -1,0 +1,30 @@
+# M3 integrate — handoff
+
+Owns whole repo (integration). Prior: docs/progress/m2-integrate.md.
+
+## Items
+- [x] 1 Core: GpuAdapterInfo.Luid (Rendering sets, OnnxRunner uses), IPdfDocumentHandle.Revision DIM (reflection/casts removed in Vision TextLayerProvider, App LiveText/Canvas), FormDetectOptions.TextLines/ExistingWidgets (VisionService + FormFillingController use interface), ISignatureVault.SyncFolder DIM + exception docs (Settings cast removed), PersonalInfoProfile.Custom never null, radio AppliesTo text (Pdf special case removed); tests in Core M3PortsTests. WindowsAppSDK.AI pinned centrally. ARCH §9 + M3-DESIGN §1 synced. Skipped (remaining): TextLayer per-line source, PdfSearchHit.Source, IPersonalInfoStore.Changed, InvisibleText counts.
+- [x] 2 App wiring (runtime-verified via 'Composition root:' log line) (code: Export sheet "Embed recognised text" checkbox; App logs "Composition root:" registrations/resolved/persistence chain at start; VersionTracker.RunMaintenanceAsync 10 s after start) — verify at runtime + onnxruntime.dll count (Vision, Versioning decorator once, Vault/PersonalInfo once, ITextLayerProvider/IFormFieldService/IModelManager, one onnxruntime.dll x64+ARM64)
+- [x] 3 (final redo 2026-12-14 done; first pass:) rm bin/obj, restore, build slnx 0/0, test 1500 (1499 pass + 1 HEIC skip), ARM64 0/0; onnxruntime.dll x1 = 1.24.4 in win-x64 and win-arm64
+- [x] 4 Samples: tools/PreviewClone.SampleGen/M3Samples.cs (+ linked Vault PhotoRenderer/SyntheticSignature) -> artifacts/samples/m3-{scanned.pdf,text-photo.png,product.jpg,product.png,flat-form.pdf,acroform.pdf (14 widgets, all kinds),tagged.pdf,signature-photo.png}; run: dotnet run --project tools/PreviewClone.SampleGen -- artifacts/samples (~2 min)
+- [x] 5 E2E checks
+- [x] 6 Screenshots (m3-int-*.png; removebg re-shot after decontamination)
+
+- E2E engine checks: tools/PreviewClone.SampleGen --verify-m3 ocr|removebg|alt|autofill|pdf (M3Verifier.cs). ocr PASS (scanned 100% recall, photo 100%, Windows.Media.Ocr en-GB). removebg: fixed GrabCut (contrast-seeded fg model + fill only fg-looking holes; handle opening was filled, 10.6 s -> 4.2 s); new test CpuSegmentation_RingWithBackdropInside; contact shadow still kept (documented limitation).
+- App: --e2e save-twice|autosave|save (Versions/MainWindow.E2E.cs).
+
+- Fixes from E2E: FlatFormDetector above-label misalignment penalty ("Name" got the instruction line; test InstructionLineAboveTheForm...); WindowsMediaOcrEngine rotates word rects back from the deskewed frame (TextAngle) so Live Text highlights follow tilted photo text; test switches wait for the startup document (WaitForStartupDocumentAsync).
+- App E2E driver artifacts/m3/integrate/Run-AppE2E.ps1 -Phase livetext|ai|forms|sign|versions|autosave (no real input; UIA invoke + WM_CLOSE; isolated --data-root). livetext PASS (scanned + photo copy captured, screenshots m3-int-livetext-*).
+
+- App E2E results (all PASS, logs in work/app/*/logs): ai (consent sheet -> Not now -> settings "Declined", not shown again, Models empty; removebg CPU light/dark; Copy Subject PNG has alpha 668x675; JPEG guardrail sheet -> Convert to PNG), forms (AcroForm values incl. check/radio/multiline saved+reopened; flat AutoFill FreeText borderless saved), sign (capture-image sheet; placed; saved /Stamp marker=Signature 10 contours; reopened), versions (3 versions after 2 saves; Restore oldest -> hash back to original; rename keeps 3 + new LastOpened; Restore a Copy file), autosave (Idle at <8 s, Closing without prompt; staged redaction: no auto-save, close shows sheet, file unchanged).
+- App fixes from E2E: Save/close now commit an open Form Filling editor first (typed text was lost: ShellViewModel.CommitPendingEditsAsync + FormFillingController.CommitPendingEditAsync); thumbnail refresh after form writes (PageContentChanged -> RefreshPageThumbnailAsync, cache invalidated) [VERIFIED 00:51 rerun: thumbnail shows filled values]; editor close moves focus to canvas (stray title focus rect); ThumbnailItem.ToString accessible name; --versions waits for the startup document.
+
+## Session 3 (2026-12-14)
+- Soft-edge colour decontamination: Imaging/Subject/ForegroundColorEstimator.cs (blur fusion, tiled), used by SubjectCutout.ApplyMask; App Ai/SubjectCutout.Apply delegates; test Apply_mask_reestimates_soft_edge_colours... (Imaging 122+1 skip). ai phase rerun PASS (halo now teal not grey).
+- verify-removebg.txt refreshed: PASS recall 100%, opening transparent, IoU 0.881, warm 4.3 s (1.9 MP).
+- Docs: ARCHITECTURE §9 'Integration notes (M3 integrate step)' + stale 'declared only' markers; MILESTONES M3 table filled.
+
+## Next step
+Clean rebuild done 2026-12-14: rm bin/obj, restore, build slnx 0 warn/0 err (one transient CS2012 VBCSCompiler lock, rerun clean); x64 App has one onnxruntime.dll 1.24.x. First full test run: 2 failures, both load/throttle related: Core DataDetectorTests.Iban (250 ms regex wall-clock timeout fired under load -> FIXED: MatchTimeoutMs=2000 + per-detector timeout catch in Core/Vision/DataDetector.cs) and Vision CpuSegmentation_TwelveMegapixels (5.6-5.9 s alone vs 6 s cap; CPU runs at ~21 % processor performance, battery 6 % on AC; timing breakdown shows every stage ~5x slower incl. unchanged resize/guided filter -> environmental, not a regression; test left unchanged). Incremental slnx build 0/0 (one transient MSB3101 cache-write race on rerun-free first pass; rerun clean). dotnet test slnx: 1502 passed + 1 skipped (HEIC) / 1503, 0 failed (Core 789, Imaging 122+1, Metadata 32, Overlay 102, Versioning 61, Export 82, Pdf 135, Vision 59, Vault 41, Rendering 79). ARM64 App build 0/0; onnxruntime.dll x1 (1.24.x) in win-x64 and win-arm64. Build servers shut down, no app/test processes left. Item 5 + 6 DONE (see results above). Remaining: structured report only. App switches added: --data-root DIR (isolated settings/logs/Versions/Models/Vault), --clipboard-capture DIR (clipboard.txt/png instead of clipboard), --ai removebg-ask|copy|copy-subject.
+
+## Gotchas

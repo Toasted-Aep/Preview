@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>$(PreviewCloneWindowsTfm)</TargetFramework>
+    <SupportedOSPlatformVersion>$(PreviewCloneMinWindowsVersion)</SupportedOSPlatformVersion>
+    <RootNamespace>PreviewClone.Scene3D.Tests</RootNamespace>
+    <!-- xUnit v3 test projects are executables. -->
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <!-- Same VSTest-mode setting as the other test projects (see PreviewClone.Core.Tests.csproj). -->
+    <IsTestingPlatformApplication>false</IsTestingPlatformApplication>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="xunit.runner.visualstudio">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\PreviewClone.Core\PreviewClone.Core.csproj" />
+    <ProjectReference Include="..\..\src\PreviewClone.Scene3D\PreviewClone.Scene3D.csproj" />
+  </ItemGroup>
+
+  <!-- 3D export tests (Export/**, M4-DESIGN §9): real round trips through the Imaging codecs (decode), the PDF engine
+       (render), and the D3D12 renderer on forced WARP. Test-only references; the Scene3D library still depends only on Core. -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\PreviewClone.Imaging\PreviewClone.Imaging.csproj" />
+    <ProjectReference Include="..\..\src\PreviewClone.Pdf\PreviewClone.Pdf.csproj" />
+    <ProjectReference Include="..\..\src\PreviewClone.Rendering\PreviewClone.Rendering.csproj" />
+    <ProjectReference Include="..\..\src\PreviewClone.Rendering3D\PreviewClone.Rendering3D.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+</Project>

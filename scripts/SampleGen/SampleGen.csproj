@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Generates the smoke-test samples into artifacts/samples with the project's own engines.
+       Not part of PreviewClone.slnx. Run: dotnet run --project scripts/SampleGen -- artifacts/samples -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>$(PreviewCloneWindowsTfm)</TargetFramework>
+    <SupportedOSPlatformVersion>$(PreviewCloneMinWindowsVersion)</SupportedOSPlatformVersion>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\PreviewClone.Core\PreviewClone.Core.csproj" />
+    <ProjectReference Include="..\..\src\PreviewClone.Pdf\PreviewClone.Pdf.csproj" />
+    <ProjectReference Include="..\..\src\PreviewClone.Imaging\PreviewClone.Imaging.csproj" />
+    <ProjectReference Include="..\..\src\PreviewClone.Overlay\PreviewClone.Overlay.csproj" />
+  </ItemGroup>
+</Project>
