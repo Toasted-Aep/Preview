@@ -132,7 +132,7 @@ internal static class SamplePdf
         Set(section, $"<< /Title (Section 1.1) /Parent {entries[0]} 0 R /Dest [{pageIds[Math.Min(1, pageCount - 1)]} 0 R /Fit] >>");
         Set(outlines, $"<< /Type /Outlines /First {entries[0]} 0 R /Last {entries[^1]} 0 R /Count {pageCount + 1} >>");
         Set(catalog, $"<< /Type /Catalog /Pages {pages} 0 R /Outlines {outlines} 0 R >>");
-        var info = Add("<< /Title (Preview Clone Sample) /Author (Preview Clone) >>");
+        var info = Add("<< /Title (Preview Sample) /Author (Preview) >>");
 
         using var stream = new MemoryStream();
         void Write(string s) => stream.Write(Encoding.Latin1.GetBytes(s));

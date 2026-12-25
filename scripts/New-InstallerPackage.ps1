@@ -1,10 +1,11 @@
 <#
 .SYNOPSIS
-  Builds the installer package (MSIX) of Preview Clone and signs it.
+  Builds the installer package (MSIX) of Preview and signs it.
 .DESCRIPTION
   Without parameters it signs with a certificate of its own ("CN=Preview Clone"), which it creates once in the personal
   certificate store of the user. Such a package installs only on PCs that trust this certificate: Install.ps1, written next to
-  the package, asks for that. A package signed by a certificate authority or by the Microsoft Store needs no such step.
+  the package, asks for that. The name of the package and of the certificate stay as they were in 0.1.0, so that a new version
+  installs over the old one. A package signed by a certificate authority or by the Microsoft Store needs no such step.
 .PARAMETER Platform
   x64, ARM64 or both.
 .PARAMETER CertificateThumbprint
@@ -19,7 +20,7 @@ param(
     [ValidateSet('x64', 'ARM64')][string[]]$Platform = @('x64'),
     [string]$Name = 'PreviewClone',
     [string]$Publisher = 'CN=Preview Clone',
-    [string]$PublisherDisplayName = 'Preview Clone',
+    [string]$PublisherDisplayName = 'Preview',
     [string]$CertificateThumbprint = '',
     [switch]$NoSign,
     [string]$Output = ''
@@ -42,7 +43,7 @@ if (-not $NoSign) {
         $certificate = Get-ChildItem Cert:\CurrentUser\My | Where-Object { $_.Subject -eq $Publisher -and $_.HasPrivateKey -and $_.NotAfter -gt (Get-Date).AddDays(30) -and $_.EnhancedKeyUsageList.ObjectId -contains $codeSigning } | Sort-Object NotAfter | Select-Object -Last 1
         if (-not $certificate) {
             # The key cannot be exported, and the certificate can only sign code: it is no authority for other certificates.
-            $certificate = New-SelfSignedCertificate -Type Custom -Subject $Publisher -FriendlyName 'Preview Clone installer (self-signed)' -KeyUsage DigitalSignature -KeyExportPolicy NonExportable -CertStoreLocation Cert:\CurrentUser\My -NotAfter (Get-Date).AddYears(3) -TextExtension @("2.5.29.37={text}$codeSigning", '2.5.29.19={text}')
+            $certificate = New-SelfSignedCertificate -Type Custom -Subject $Publisher -FriendlyName 'Preview installer (self-signed)' -KeyUsage DigitalSignature -KeyExportPolicy NonExportable -CertStoreLocation Cert:\CurrentUser\My -NotAfter (Get-Date).AddYears(3) -TextExtension @("2.5.29.37={text}$codeSigning", '2.5.29.19={text}')
             Write-Output "Created the certificate $($certificate.Subject), $($certificate.Thumbprint), valid until $($certificate.NotAfter.ToString('yyyy-MM-dd'))."
         }
     }
@@ -71,7 +72,7 @@ foreach ($one in $Platform) {
     if ($LASTEXITCODE -ne 0) { throw "The build for $one failed." }
     $source = Get-ChildItem $built -Recurse -Filter "*_$($version).0_$one.msix" | Sort-Object LastWriteTime | Select-Object -Last 1
     if (-not $source) { throw "The build for $one made no package." }
-    $target = Join-Path $Output "PreviewClone-$version-$one.msix"
+    $target = Join-Path $Output "Preview-$version-$one.msix"
     Copy-Item -Force -LiteralPath $source.FullName $target
     if ($certificate) {
         $signtool = Get-ChildItem (Join-Path $packages "microsoft.windows.sdk.buildtools\$tools\bin") -Recurse -Filter signtool.exe | Where-Object { $_.Directory.Name -eq 'x64' } | Select-Object -First 1
@@ -86,6 +87,6 @@ foreach ($one in $Platform) {
 }
 
 if ($certificate) {
-    Export-Certificate -Cert $certificate -FilePath (Join-Path $Output 'PreviewClone.cer') | Out-Null
+    Export-Certificate -Cert $certificate -FilePath (Join-Path $Output 'Preview.cer') | Out-Null
     Copy-Item -Force (Join-Path $PSScriptRoot 'Install-Package.ps1') (Join-Path $Output 'Install.ps1')
 }

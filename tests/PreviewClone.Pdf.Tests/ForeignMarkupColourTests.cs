@@ -280,7 +280,7 @@ public sealed class ForeignMarkupColourTests(PdfFixture fixture)
 
     /// <summary>
     /// One Letter page with five markup annotations as another editor writes them, each with an appearance stream and
-    /// none with Preview Clone's private colour keys: a highlight (filled band, multiply blend, <c>/C</c> yellow), a
+    /// none with Preview's private colour keys: a highlight (filled band, multiply blend, <c>/C</c> yellow), a
     /// highlight without <c>/C</c> (green band), an underline (stroked blue line), a strike-out drawn as a thin red filled
     /// rectangle, an ink path (stroked green) and a square (pale yellow interior, purple outline).
     /// </summary>

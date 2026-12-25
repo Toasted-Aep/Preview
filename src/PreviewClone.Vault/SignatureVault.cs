@@ -13,7 +13,7 @@ namespace PreviewClone.Vault;
 /// <summary>
 /// The Signature Vault (M3-DESIGN §7). Local store: <c>%AppData%\PreviewClone\SignatureVault\vault.bin</c>, JSON protected with
 /// DPAPI (CurrentUser), written atomically under an in-process gate plus a cross-process lock file; deletions are kept as
-/// tombstones so they sync. Optional sync mirrors the vault to <c>PreviewClone.signatures.vault</c> in a user-chosen folder,
+/// tombstones so they sync. Optional sync mirrors the vault to <c>Preview.signatures.vault</c> in a user-chosen folder,
 /// encrypted with AES-256-GCM under a key derived from the vault passphrase (PBKDF2-SHA256, 600 000 iterations, random salt);
 /// only the derived key is cached, DPAPI-protected, in <c>sync.bin</c>. Merging is three-way per signature (see
 /// <see cref="VaultMerger"/>): last writer wins by <see cref="VectorSignature.ModifiedAt"/>, an edit beats a concurrent
@@ -32,7 +32,10 @@ public sealed class SignatureVault : ISignatureVault
     public const string SyncConfigFileName = "sync.bin";
 
     /// <summary>The sync file name inside the user's sync folder.</summary>
-    public const string SyncFileName = "PreviewClone.signatures.vault";
+    public const string SyncFileName = "Preview.signatures.vault";
+
+    /// <summary>The name of the sync file in version 0.1.0. A folder that has only such a file goes on using it.</summary>
+    internal const string FirstSyncFileName = "PreviewClone.signatures.vault";
 
     private const string LockFileName = "vault.lock";
     internal static readonly byte[] VaultEntropy = Encoding.UTF8.GetBytes("PreviewClone.SignatureVault.v1");
@@ -194,7 +197,7 @@ public sealed class SignatureVault : ISignatureVault
     /// <remarks>
     /// When the folder already holds a sync file the passphrase must unlock it (a wrong passphrase throws
     /// <see cref="CryptographicException"/> and leaves the configuration unchanged). A file in that place that is not a
-    /// readable vault (foreign, damaged, newer format) is moved aside as <c>PreviewClone.signatures.vault.bak-…</c> and a new
+    /// readable vault (foreign, damaged, newer format) is moved aside as <c>Preview.signatures.vault.bak-…</c> and a new
     /// sync file is started. Reconfiguring clears the merge base, so the first sync treats every difference as a conflict
     /// (nothing is lost).
     /// </remarks>
@@ -226,7 +229,7 @@ public sealed class SignatureVault : ISignatureVault
             throw new DirectoryNotFoundException($"The sync folder does not exist: {folder}");
         }
 
-        var syncPath = Path.Combine(folder, SyncFileName);
+        var syncPath = SyncPathIn(folder);
         var existing = await AtomicFile.TryReadAllBytesAsync(syncPath, ct).ConfigureAwait(false);
         byte[] salt;
         int iterations;
@@ -314,6 +317,13 @@ public sealed class SignatureVault : ISignatureVault
         return report;
     }
 
+    private static string SyncPathIn(string folder)
+    {
+        var path = Path.Combine(folder, SyncFileName);
+        var first = Path.Combine(folder, FirstSyncFileName);
+        return !File.Exists(path) && File.Exists(first) ? first : path;
+    }
+
     private async Task<(SignatureSyncReport Report, bool LocalChanged)> SyncCoreAsync(SyncConfigDto config, CancellationToken ct)
     {
         if (!Directory.Exists(config.Folder))
@@ -321,7 +331,7 @@ public sealed class SignatureVault : ISignatureVault
             return (new SignatureSyncReport(0, 0, 0, 0, "The sync folder is not available."), false);
         }
 
-        var syncPath = Path.Combine(config.Folder, SyncFileName);
+        var syncPath = SyncPathIn(config.Folder);
         var remoteBytes = await AtomicFile.TryReadAllBytesAsync(syncPath, ct).ConfigureAwait(false);
         var remote = new SyncPayloadDto();
         if (remoteBytes is not null)
@@ -344,7 +354,7 @@ public sealed class SignatureVault : ISignatureVault
             catch (CryptographicException ex)
             {
                 logger.LogWarning(ex, "The signature sync file failed authentication.");
-                return (new SignatureSyncReport(0, 0, 0, 0, "The signature sync file is damaged or was modified outside Preview Clone; nothing was changed."), false);
+                return (new SignatureSyncReport(0, 0, 0, 0, "The signature sync file is damaged or was modified outside Preview; nothing was changed."), false);
             }
 
             try

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The installer package (scripts/New-InstallerPackage.ps1). The script writes the identity of the signer into a copy. -->
+<!-- The installer package (scripts/New-InstallerPackage.ps1). The script writes the identity of the signer into a copy.
+     People see the display names. The identity stays "PreviewClone" and "CN=Preview Clone", as in 0.1.0: Windows takes a package
+     with another name or publisher for another App and would not install it over the one that is there. -->
 <Package
   xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
@@ -9,11 +11,11 @@
   xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
   IgnorableNamespaces="uap uap3 uap5 desktop6 rescap">
 
-  <Identity Name="PreviewClone" Publisher="CN=Preview Clone" Version="0.1.0.0" />
+  <Identity Name="PreviewClone" Publisher="CN=Preview Clone" Version="0.1.1.0" />
 
   <Properties>
-    <DisplayName>Preview Clone</DisplayName>
-    <PublisherDisplayName>Preview Clone</PublisherDisplayName>
+    <DisplayName>Preview</DisplayName>
+    <PublisherDisplayName>Preview</PublisherDisplayName>
     <Logo>Images\StoreLogo.png</Logo>
     <!-- Settings, saved signatures and earlier versions of documents stay in the normal AppData folders. Without this, Windows
          would keep them inside the package, apart from those of the App run from a folder, and delete them with the App. -->
@@ -32,7 +34,7 @@
     <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="$targetentrypoint$">
       <!-- Windows picks the light or the dark logo from the file names (Images, altform-unplated and altform-lightunplated). -->
       <uap:VisualElements
-        DisplayName="Preview Clone"
+        DisplayName="Preview"
         Description="A viewer and editor for PDFs, images and 3D scenes"
         BackgroundColor="transparent"
         Square150x150Logo="Images\Square150x150Logo.png"
@@ -41,7 +43,7 @@
       <Extensions>
         <!-- Quick Look at sign-in: off until the user switches it on in the App's settings (Hosting/SignInStart.cs). -->
         <uap5:Extension Category="windows.startupTask">
-          <uap5:StartupTask TaskId="PreviewQuickLook" Enabled="false" DisplayName="Preview Clone Quick Look" />
+          <uap5:StartupTask TaskId="PreviewQuickLook" Enabled="false" DisplayName="Preview Quick Look" />
         </uap5:Extension>
         <uap3:Extension Category="windows.fileTypeAssociation">
           <uap3:FileTypeAssociation Name="pdf" MultiSelectModel="Player">

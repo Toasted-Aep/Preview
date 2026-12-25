@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Downloads the official QPDF Windows release, verifies its SHA-256 and installs the runtime DLLs for Preview Clone.
+    Downloads the official QPDF Windows release, verifies its SHA-256 and installs the runtime DLLs for Preview.
 
 .DESCRIPTION
     QPDF (Apache-2.0) is an optional native dependency used only for AES-256 encryption/decryption and linearization
@@ -168,7 +168,7 @@ try {
             "Installed: $([DateTime]::UtcNow.ToString('u'))"
         )
         Set-Content -LiteralPath (Join-Path $destinationPath 'qpdf-version.txt') -Value $marker -Encoding UTF8
-        Write-Host "Installed $($mainDll[0].Name) and $($dlls.Count - 1) other DLL(s) into $destinationPath. Rebuild Preview Clone to copy them to the output folder."
+        Write-Host "Installed $($mainDll[0].Name) and $($dlls.Count - 1) other DLL(s) into $destinationPath. Rebuild Preview to copy them to the output folder."
     }
 }
 finally {

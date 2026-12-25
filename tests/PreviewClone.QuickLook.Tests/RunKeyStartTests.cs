@@ -7,7 +7,7 @@ namespace PreviewClone.QuickLook.Tests;
 /// <summary>The start at sign-in, in a registry key that Windows does not read.</summary>
 public sealed class RunKeyStartTests : IDisposable
 {
-    private const string Command = "\"C:\\Apps\\Preview Clone\\PreviewClone.exe\" --background";
+    private const string Command = "\"C:\\My Apps\\Preview\\Preview.exe\" --background";
     private readonly string _root = @"Software\PreviewClone.Tests-" + Guid.NewGuid().ToString("N");
 
     [Fact]

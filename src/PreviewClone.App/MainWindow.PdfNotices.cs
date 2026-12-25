@@ -100,8 +100,8 @@ public sealed partial class MainWindow
         (_pdfWorkBar.Severity, _pdfWorkBar.Message) = status.State switch
         {
             PdfWorkState.Slow => (InfoBarSeverity.Warning, $"{file} does not respond. All other PDFs wait for it. If you stop it, its unsaved changes are lost."),
-            PdfWorkState.Stopped => (InfoBarSeverity.Warning, $"{file} did not respond and was stopped. The other PDFs go on. Its memory is free again when you close Preview Clone."),
-            _ => (InfoBarSeverity.Error, $"{file} does not respond. PDFs cannot be shown or saved until you start Preview Clone again."),
+            PdfWorkState.Stopped => (InfoBarSeverity.Warning, $"{file} did not respond and was stopped. The other PDFs go on. Its memory is free again when you close Preview."),
+            _ => (InfoBarSeverity.Error, $"{file} does not respond. PDFs cannot be shown or saved until you start Preview again."),
         };
         _pdfWorkBar.IsClosable = status.State != PdfWorkState.Slow;
         _pdfWorkBar.ActionButton = status.State == PdfWorkState.Slow ? CreateStopButton() : null;

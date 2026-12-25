@@ -183,7 +183,7 @@ internal static class GltfImporter
                     var id = extension.GetString() ?? string.Empty;
                     if (!SupportedRequiredExtensions.Contains(id))
                     {
-                        throw new NotSupportedException($"This glTF file needs the {id} extension, which Preview Clone does not support.");
+                        throw new NotSupportedException($"This glTF file needs the {id} extension, which Preview does not support.");
                     }
                 }
             }

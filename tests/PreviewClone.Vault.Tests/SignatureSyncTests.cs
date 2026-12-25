@@ -251,6 +251,25 @@ public sealed class SignatureSyncTests : IDisposable
     }
 
     [Fact]
+    public async Task FolderWithTheFileOfVersion010_GoesOnUsingIt()
+    {
+        var a = await ConfiguredMachineAsync("A");
+        await a.AddAsync(Signatures.Drawn("From 0.1.0"), Ct);
+        Assert.True((await a.SyncAsync(Ct)).Succeeded);
+        var first = Path.Combine(syncFolder, "PreviewClone.signatures.vault");
+        File.Move(SyncFile, first);
+
+        var b = await ConfiguredMachineAsync("B");
+        await b.SyncAsync(Ct);
+        await b.AddAsync(Signatures.Drawn("From now"), Ct);
+        Assert.True((await b.SyncAsync(Ct)).Succeeded);
+        await a.SyncAsync(Ct);
+
+        Assert.Equal(["From 0.1.0", "From now"], (await a.ListAsync(Ct)).Select(s => s.Name).Order());
+        Assert.Equal([first], Directory.GetFiles(syncFolder));
+    }
+
+    [Fact]
     public async Task ConfigureWithNull_TurnsSyncOffAndForgetsTheKey()
     {
         var a = await ConfiguredMachineAsync("A");

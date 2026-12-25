@@ -13,6 +13,9 @@
   normal App (`-p:PreviewClonePackage=true`, `bin/package`, `obj/package`). AppData is not virtualised, so signatures and versions are
   shared with the App run from a folder and survive an uninstall. Checked with a temporary registration (Developer Mode): start, icon in
   Start, "Open with" for PDF, JPEG and USD.
+- **The App is called "Preview"** (0.1.1, 2026-12-25) wherever people see it: menus, sheets, Start, Settings, `Preview.exe`, the files
+  of the installer. Internal names stay "PreviewClone", because changing them would lose data or stop updates: the package identity and
+  the subject of its certificate, the AppData folders, the private keys in PDF and USD files, namespaces and project folders.
 - **Closing a window kept no edits of a slow but healthy PDF** (F1): `SlowPdfPolicy`, `ShellViewModel.CloseSave`.
 - **Stopping a stuck PDF could freeze the App**: .NET bound imports for the first time while the lost thread was suspended holding the
   heap lock. `StuckThread.Rehearse` does everything once on a harmless thread first.
@@ -21,5 +24,5 @@
 
 ## Known limits
 - "Open with" on several files at once passes only the first one to an installed App (Milestone 5 replaces this path).
-- Print hands the file to the default program's print command. If Preview Clone itself is the default program, there is none.
+- Print hands the file to the default program's print command. If Preview itself is the default program, there is none.
 - The ARM64 package was not built.

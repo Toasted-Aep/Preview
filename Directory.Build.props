@@ -7,9 +7,9 @@
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
     <WarningsAsErrors>$(WarningsAsErrors);nullable</WarningsAsErrors>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
-    <Company>PreviewClone</Company>
-    <Product>Preview Clone</Product>
-    <Version>0.1.0</Version>
+    <Company>Preview</Company>
+    <Product>Preview</Product>
+    <Version>0.1.1</Version>
   </PropertyGroup>
 
   <!-- Shared target definitions referenced by project files. -->

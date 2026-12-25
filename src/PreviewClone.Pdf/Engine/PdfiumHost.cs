@@ -135,7 +135,7 @@ internal sealed class PdfiumHost
     {
         lock (_gate)
         {
-            _thread ??= StartThread(logger) ?? throw new InvalidOperationException("PDFs cannot be shown until Preview Clone is started again.");
+            _thread ??= StartThread(logger) ?? throw new InvalidOperationException("PDFs cannot be shown until Preview is started again.");
             _references++;
         }
     }
@@ -301,7 +301,7 @@ internal sealed class PdfiumHost
     private static ObjectDisposedException WorkerGone() => new(nameof(PdfiumWorker), "The PDFium worker has been shut down.");
 
     private static PdfNotRespondingException Unavailable(string? name)
-        => new($"PDFs cannot be used until Preview Clone is started again, because {(name is null ? "a PDF" : $"“{name}”")} does not respond.", name);
+        => new($"PDFs cannot be used until Preview is started again, because {(name is null ? "a PDF" : $"“{name}”")} does not respond.", name);
 
     private Task<T> Queue<T>(PdfiumThread.WorkItem<T> item)
     {

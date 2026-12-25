@@ -5,7 +5,7 @@ using System.Runtime.InteropServices;
 namespace PreviewClone.Pdf.Interop;
 
 /// <summary>
-/// Hand-written bindings for the subset of the PDFium C API Preview Clone uses. Signatures follow the headers shipped in
+/// Hand-written bindings for the subset of the PDFium C API Preview uses. Signatures follow the headers shipped in
 /// <c>bblanchon.PDFium.Win32</c> (build/native/include/pdfium): handles are <see cref="nint"/>, <c>FPDF_BOOL</c>/<c>int</c> are
 /// <see cref="int"/>, <c>unsigned long</c> is <see cref="uint"/> (Windows LLP64), <c>size_t</c> is <see cref="nuint"/>, byte strings
 /// are NUL-terminated UTF-8 and wide strings are NUL-terminated UTF-16LE. Every parameter is blittable.

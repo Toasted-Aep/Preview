@@ -1,4 +1,4 @@
-// Preview Clone - shared canvas shaders (compiled at runtime with DXC to Shader Model 6.0 DXIL).
+// Preview - shared canvas shaders (compiled at runtime with DXC to Shader Model 6.0 DXIL).
 //
 // Root signature (built in C# by CanvasPipeline):
 //   b0          16 root constants (DrawConstants below)

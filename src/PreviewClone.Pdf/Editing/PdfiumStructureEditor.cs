@@ -223,7 +223,7 @@ public sealed class PdfiumStructureEditor : IPdfStructureEditor
         if (needsQpdf && _security is not { IsAvailable: true })
         {
             throw new NotSupportedException(_security?.UnavailableReason
-                ?? "AES-256 encryption and linearization require QPDF. Run scripts/Fetch-Qpdf.ps1 (see native/qpdf/README.md) and restart Preview Clone.");
+                ?? "AES-256 encryption and linearization require QPDF. Run scripts/Fetch-Qpdf.ps1 (see native/qpdf/README.md) and restart Preview.");
         }
 
         var temps = new List<string>();

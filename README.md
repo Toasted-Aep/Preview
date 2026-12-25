@@ -1,4 +1,4 @@
-# Preview Clone
+# Preview
 
 A native Windows 11 tri-modal document viewer/editor (PDF · raster/HDR images · OpenUSD 3D) with a Hybrid
 Liquid Glass interface and a Quick Look for File Explorer, built on .NET 10, WinUI 3 (Windows App SDK 2.x) and a shared
@@ -26,8 +26,8 @@ Select a file in File Explorer, on the desktop or in a file dialog and press **S
 fills the screen. The same keys or `Esc` close it. The arrow keys go to the next file, several selected files get an index sheet and a
 slideshow, and Markup, Rotate and Trim work in the window itself.
 
-While Quick Look is on, Preview Clone stays in memory after its last window is closed, without an icon in the taskbar or next to the
-clock. *File › Quit Preview Clone* ends it, and so does switching Quick Look off in *Settings › General*. The keyboard hook looks at the
+While Quick Look is on, Preview stays in memory after its last window is closed, without an icon in the taskbar or next to the
+clock. *File › Quit Preview* ends it, and so does switching Quick Look off in *Settings › General*. The keyboard hook looks at the
 Quick Look keys only and stores nothing. How it works: [docs/M5-DESIGN.md](docs/M5-DESIGN.md).
 
 ## 3D engine (x64)
@@ -44,7 +44,7 @@ viewing and page operations still work through PDFium.
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\New-InstallerPackage.ps1
 ```
-builds `artifacts/package/PreviewClone-<version>-x64.msix` and signs it with a certificate of its own, which stays in your personal
+builds `artifacts/package/Preview-<version>-x64.msix` and signs it with a certificate of its own, which stays in your personal
 certificate store. `artifacts/package/Install.ps1` installs it: once per PC an administrator has to trust the certificate.
 `Install.ps1 -Remove` undoes both. To install without that step, the package needs a signature Windows already trusts: the Microsoft
 Store signs packages itself (`-NoSign -Name … -Publisher … -PublisherDisplayName …`, from Partner Center), and `-CertificateThumbprint`

@@ -69,7 +69,7 @@ internal sealed class DocumentService
         var full = Path.GetFullPath(path);
         var engine = await ResolveEngineAsync(full, ct).ConfigureAwait(true)
             ?? throw new NotSupportedException(HasEngines
-                ? $"“{Path.GetFileName(full)}” is not a format Preview Clone can open."
+                ? $"“{Path.GetFileName(full)}” is not a format Preview can open."
                 : "No document engines are installed in this build, so files cannot be opened yet.");
 
         string? password = null;
@@ -221,7 +221,7 @@ internal sealed class DocumentService
                     break;
                 case ImageDocState image:
                     var codecs = _engines.CodecRegistry ?? throw new NotSupportedException("Saving images requires the image engine.");
-                    var format = codecs.FindByExtension(Path.GetExtension(path)) ?? throw new NotSupportedException($"“{Path.GetExtension(path)}” is not a format Preview Clone can write.");
+                    var format = codecs.FindByExtension(Path.GetExtension(path)) ?? throw new NotSupportedException($"“{Path.GetExtension(path)}” is not a format Preview can write.");
                     if (!format.CanEncode)
                     {
                         throw new NotSupportedException($"{format.DisplayName} files can be opened but not written.");

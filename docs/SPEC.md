@@ -1,4 +1,4 @@
-# Preview Clone — Master Build Specification (Windows 11)
+# Preview — Master Build Specification (Windows 11)
 
 > Source of truth for product scope. Captured verbatim-in-substance from the master build
 > specification. Where this file and `ARCHITECTURE.md` disagree on *implementation*, ARCHITECTURE.md

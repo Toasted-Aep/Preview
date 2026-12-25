@@ -553,7 +553,7 @@ public sealed class DocumentPersistenceService : IDocumentPersistenceService
                 && string.Equals(Path.GetFullPath(current), path, StringComparison.OrdinalIgnoreCase)
                     ? codecs.Formats.FirstOrDefault(f => string.Equals(f.Id, id, StringComparison.Ordinal))
                     : null)
-            ?? throw new NotSupportedException($"\"{extension}\" is not an image format Preview Clone can write.");
+            ?? throw new NotSupportedException($"\"{extension}\" is not an image format Preview can write.");
         if (!format.CanEncode)
         {
             throw new NotSupportedException($"{format.DisplayName} files can be opened but not saved on this PC. Use Export to choose another format.");

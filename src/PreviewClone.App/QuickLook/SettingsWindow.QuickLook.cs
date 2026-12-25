@@ -32,7 +32,7 @@ internal sealed partial class SettingsWindow
         var others = new List<Control>();
         _content.Children.Add(Switch(
             "Enable Quick Look in File Explorer",
-            "Select a file and press Space or Ctrl+Y to look at it; Alt+Space or Ctrl+Alt+Y fills the screen. Preview Clone then stays in memory when its last window is closed, without an icon in the taskbar.",
+            "Select a file and press Space or Ctrl+Y to look at it; Alt+Space or Ctrl+Alt+Y fills the screen. Preview then stays in memory when its last window is closed, without an icon in the taskbar.",
             prefs.QuickLookEnabled,
             on =>
             {
@@ -44,7 +44,7 @@ internal sealed partial class SettingsWindow
         Add(Switch("Inspect ZIP and archive contents in Quick Look", "Lists the files in an archive. Nothing is unpacked.", prefs.QuickLookInspectsArchives, on => Update(p => p with { QuickLookInspectsArchives = on })));
         Add(Switch(
             "Enable Windows IPreviewHandler fallback for third-party file types",
-            "Shows the previews of other programs for files that Preview Clone cannot show itself. Windows runs them in a process of their own.",
+            "Shows the previews of other programs for files that Preview cannot show itself. Windows runs them in a process of their own.",
             prefs.QuickLookUsesPreviewHandlers,
             on => Update(p => p with { QuickLookUsesPreviewHandlers = on })));
         Add(ExcludedCard(prefs));

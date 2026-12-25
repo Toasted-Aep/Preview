@@ -1,4 +1,4 @@
-// Preview Clone - Liquid Glass pass (M2-DESIGN §2), compiled at runtime with DXC to Shader Model 6.0 DXIL.
+// Preview - Liquid Glass pass (M2-DESIGN §2), compiled at runtime with DXC to Shader Model 6.0 DXIL.
 //
 // Root signature (built in C# by GlassPipeline):
 //   b0          8 root constants (DrawConstants below)

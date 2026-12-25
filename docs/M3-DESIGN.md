@@ -197,7 +197,7 @@ keep compiling. Namespaces: `Abstractions.Vision`, `Abstractions.Forms`, `Abstra
   pressure → width).
 - **Vault**: `%AppData%\PreviewClone\SignatureVault\vault.bin` = DPAPI(CurrentUser)-protected JSON; atomic writes.
   **Optional sync** (Settings › General › Signature Vault sync folder, e.g. a OneDrive folder): mirror file
-  `PreviewClone.signatures.vault` encrypted with AES-256-GCM, key from a user vault passphrase (PBKDF2-SHA256, 600 000
+  `Preview.signatures.vault` encrypted with AES-256-GCM, key from a user vault passphrase (PBKDF2-SHA256, 600 000
   iterations, random salt in the header); merge = per-signature last-writer-wins by `ModifiedAt` with tombstones;
   conflicts never lose a signature. No passphrase → sync off. The passphrase is never stored in plain text (DPAPI-cached
   derived key).

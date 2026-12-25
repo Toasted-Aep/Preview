@@ -29,7 +29,7 @@ public static class Scene3DEditPolicy
 
     /// <summary>The warning shown when PLY Gaussian splats are converted to USD.</summary>
     public const string NonStandardSplatConversionWarning =
-        "Gaussian splats have no standard USD representation; they are written with Preview Clone's points convention and other apps may not show them as splats.";
+        "Gaussian splats have no standard USD representation; they are written with Preview's points convention and other apps may not show them as splats.";
 
     /// <summary>Decides how a document may be edited.</summary>
     /// <param name="sourceFormat">The source format.</param>

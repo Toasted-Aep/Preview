@@ -1,4 +1,4 @@
-// Preview Clone - offscreen image compute shaders for GpuImageAdjustmentProcessor (DXC, Shader Model 6.0).
+// Preview - offscreen image compute shaders for GpuImageAdjustmentProcessor (DXC, Shader Model 6.0).
 //
 // Root signature (built in C# by ImageComputePipeline):
 //   b0          root CBV (BakeConstants or HistogramConstants)

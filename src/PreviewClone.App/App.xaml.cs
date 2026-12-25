@@ -109,7 +109,7 @@ public partial class App : Application
         UiThread.Initialize(DispatcherQueue.GetForCurrentThread());
         DispatcherShutdownMode = DispatcherShutdownMode.OnExplicitShutdown; // Quick Look goes on without a window
         var files = ActivationFiles.Get(_options.Files, _logger);
-        _logger.LogInformation("Preview Clone starting ({Files} file(s), theme {Theme}).", files.Count, _options.Theme?.ToString() ?? "system");
+        _logger.LogInformation("Preview starting ({Files} file(s), theme {Theme}).", files.Count, _options.Theme?.ToString() ?? "system");
         try
         {
             await Services.GetRequiredService<IPreferencesStore>().LoadAsync();

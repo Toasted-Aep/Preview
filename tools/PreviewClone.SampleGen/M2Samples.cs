@@ -265,7 +265,7 @@ internal static class M2Samples
         p1.Text("F2", 26, 72, 708, "Chapter 1", ink);
         p1.Text("F2", 26, 72, 652, "Introduction", ink);
         var y = p1.Paragraph(72, 606, 468, 11, 15,
-            "Preview Clone is a viewer and editor for PDF documents and images. It is based on a modern rendering stack, and its canvas is "
+            "Preview is a viewer and editor for PDF documents and images. It is based on a modern rendering stack, and its canvas is "
             + "drawn by Direct3D 12. For maximum fidelity we implemented two rendering paths: a tiled GPU canvas for the live view and a "
             + "precise CPU path for printing and export.");
         y = p1.Paragraph(72, y - 8, 468, 11, 15,
@@ -424,7 +424,7 @@ internal static class M2Samples
             ("Introduction", 0, 792, -1), ("Architecture diagram", 0, 450, 0), ("Images and Scans", 1, 792, -1),
             ("Scanned pages", 1, 300, 2), ("Markup and Redaction", 2, 792, -1), ("Summary", 3, 792, -1),
         };
-        return pdf.Finish(pages, resources, outline, "Preview Clone dark appearance sample");
+        return pdf.Finish(pages, resources, outline, "Preview dark appearance sample");
     }
 
     /// <summary>Writes a long, saturated PDF (eight pages of rainbow bands, discs and text panels) for glass-over-content shots.</summary>
@@ -466,7 +466,7 @@ internal static class M2Samples
 
         var resources = $"/Font << /F1 {HandPdf.FontRegular} 0 R /F2 {HandPdf.FontBold} 0 R >>";
         var outline = Enumerable.Range(0, pageCount).Select(i => (string.Create(CultureInfo.InvariantCulture, $"Page {i + 1}"), i, 792.0, -1)).ToArray();
-        return pdf.Finish(pages, resources, outline, "Preview Clone glass sample");
+        return pdf.Finish(pages, resources, outline, "Preview glass sample");
     }
 
     private static (double R, double G, double B) Sky(double u, double v, double horizon)
@@ -689,7 +689,7 @@ internal static class M2Samples
             var roots = Children(-1);
             Set(outlinesId, $"<< /Type /Outlines /First {itemIds[roots[0]]} 0 R /Last {itemIds[roots[^1]]} 0 R /Count {outline.Count} >>");
             Set(catalog, $"<< /Type /Catalog /Pages {pagesId} 0 R /Outlines {outlinesId} 0 R /PageMode /UseOutlines >>");
-            var info = Add($"<< /Title ({title}) /Author (Preview Clone SampleGen) /CreationDate (D:20261207120000Z) >>");
+            var info = Add($"<< /Title ({title}) /Author (Preview SampleGen) /CreationDate (D:20261207120000Z) >>");
 
             using var output = new MemoryStream();
             output.Write(Encoding.Latin1.GetBytes("%PDF-1.7\n%âãÏÓ\n"));

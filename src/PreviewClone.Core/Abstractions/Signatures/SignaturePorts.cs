@@ -20,7 +20,7 @@ public sealed record SignatureSyncReport(int Added, int Updated, int Deleted, in
 
 /// <summary>
 /// The encrypted Signature Vault (M3-DESIGN §7): <c>%AppData%\PreviewClone\SignatureVault\vault.bin</c> (DPAPI CurrentUser,
-/// atomic writes) with optional sync to a user-chosen folder (<c>PreviewClone.signatures.vault</c>, AES-256-GCM, key from a
+/// atomic writes) with optional sync to a user-chosen folder (<c>Preview.signatures.vault</c>, AES-256-GCM, key from a
 /// passphrase via PBKDF2-SHA256 600 000 iterations; per-signature last-writer-wins with tombstones).
 /// </summary>
 public interface ISignatureVault

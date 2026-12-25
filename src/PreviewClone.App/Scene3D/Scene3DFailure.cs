@@ -7,7 +7,7 @@ internal static class Scene3DFailure
 {
     /// <summary>What the user is told once the native engine has stopped (it refuses every call until the App restarts).</summary>
     public const string EngineStoppedMessage =
-        "The 3D engine stopped after an internal error. 3D scenes can’t be opened, edited or saved until you restart Preview Clone. "
+        "The 3D engine stopped after an internal error. 3D scenes can’t be opened, edited or saved until you restart Preview. "
         + "Your other documents aren’t affected: save them first, then close and reopen the app.";
 
     /// <summary>Returns whether the failure means that the native engine has stopped.</summary>

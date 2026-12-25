@@ -361,7 +361,7 @@ internal static class M3Samples
         pdf.Set(page, $"<< /Type /Page /Parent {pages} 0 R /MediaBox [0 0 {N(width)} {N(height)}] /Resources << /Font {Fonts} >> /Contents {stream} 0 R >>");
         pdf.Set(pages, $"<< /Type /Pages /Kids [{page} 0 R] /Count 1 >>");
         pdf.Set(catalog, $"<< /Type /Catalog /Pages {pages} 0 R >>");
-        return pdf.Finish(catalog, "Preview Clone M3 sample");
+        return pdf.Finish(catalog, "Preview M3 sample");
     }
 
     private static string CheckMark(double w, double h)
@@ -530,7 +530,7 @@ internal static class M3Samples
 
         public byte[] Finish(int catalog, string title)
         {
-            var info = Add($"<< /Title ({title}) /Author (Preview Clone SampleGen) /CreationDate (D:20261213120000Z) >>");
+            var info = Add($"<< /Title ({title}) /Author (Preview SampleGen) /CreationDate (D:20261213120000Z) >>");
             using var output = new MemoryStream();
             output.Write(Encoding.Latin1.GetBytes("%PDF-1.7\n%âãÏÓ\n"));
             var offsets = new long[_objects.Count];

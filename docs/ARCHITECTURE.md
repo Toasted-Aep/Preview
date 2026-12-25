@@ -1,4 +1,4 @@
-# Preview Clone — Architecture & Engineering Contract
+# Preview — Architecture & Engineering Contract
 
 This document is the binding implementation contract for every contributor. Product
 behaviour lives in [SPEC.md](SPEC.md); milestone status lives in [MILESTONES.md](MILESTONES.md).
@@ -913,7 +913,7 @@ No new Core contracts. Behaviour and test-switch changes made while integrating 
   appearance stream, which other editors write for every highlight. `NativeDocument.Annotations` now falls back to the
   appearance: `ReadAppearanceColor` takes the fill of the first path object that is filled (always the fill for a highlight
   band), otherwise its stroke; `ReadAppearanceInteriorColor` takes a square's or oval's interior from the first filled path.
-  Before, foreign highlights were imported black. The private `/PreviewCloneStroke` keys still win for markup Preview Clone wrote.
+  Before, foreign highlights were imported black. The private `/PreviewCloneStroke` keys still win for markup Preview wrote.
 - **App (search):** after a re-sort the Search Results list reveals the current row again once layout has run
   (`MainWindow.Search.cs`), so it is never left half hidden.
 - **App test switches:** `--dark-highlight-steps export` (`Canvas/MainWindow.DarkHighlightExport.cs`: adds a highlight, exports

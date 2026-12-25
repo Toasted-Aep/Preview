@@ -12,6 +12,8 @@
     <TargetPlatformMinVersion>$(PreviewCloneMinWindowsVersion)</TargetPlatformMinVersion>
     <SupportedOSPlatformVersion>$(PreviewCloneMinWindowsVersion)</SupportedOSPlatformVersion>
     <RootNamespace>PreviewClone.App</RootNamespace>
+    <!-- Preview.exe: the name people see in Task Manager and in the properties of the file. -->
+    <AssemblyName>Preview</AssemblyName>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
     <Platforms>x64;ARM64</Platforms>

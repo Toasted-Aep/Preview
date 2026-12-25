@@ -296,10 +296,10 @@ internal static class Sheets
         var version = typeof(Sheets).Assembly.GetName().Version?.ToString(3);
         var logo = AppIcon.CreateLogo(128);
         logo.Margin = new Thickness(0, 0, 0, 8);
-        Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(logo, "Preview Clone logo");
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(logo, "Preview logo");
         var panel = new StackPanel { Spacing = 4, MinWidth = 320 };
         panel.Children.Add(logo);
-        panel.Children.Add(new TextBlock { Text = "Preview Clone", FontSize = 20, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center });
+        panel.Children.Add(new TextBlock { Text = "Preview", FontSize = 20, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center });
         if (version is not null)
         {
             panel.Children.Add(new TextBlock { Text = $"Version {version}", FontSize = 12, HorizontalAlignment = HorizontalAlignment.Center }.WithBrush("SecondaryTextBrush"));
@@ -307,7 +307,7 @@ internal static class Sheets
 
         panel.Children.Add(new TextBlock { Text = "A viewer and editor for PDFs, images and 3D scenes on Windows 11.", TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center, Margin = new Thickness(0, 8, 0, 0) });
         var dialog = new ContentDialog { Content = panel, CloseButtonText = "OK", DefaultButton = ContentDialogButton.Close };
-        Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(dialog, "About Preview Clone");
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(dialog, "About Preview");
         await dialog.ShowSheetAsync(root).ConfigureAwait(true);
     }
 

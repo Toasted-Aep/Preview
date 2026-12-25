@@ -120,7 +120,7 @@ public sealed partial class MainWindow
                 yield return Cmd("Print…", vm.PrintCommand, "Ctrl+P");
                 yield return new MenuFlyoutSeparator();
                 yield return Item("Close Window", () => _ = RequestCloseAsync());
-                yield return Item("Quit Preview Clone", () => _ = App.Current.QuitAsync());
+                yield return Item("Quit Preview", () => _ = App.Current.QuitAsync());
                 break;
             case "Edit":
                 yield return Cmd("Undo", vm.UndoCommand, "Ctrl+Z");
@@ -247,7 +247,7 @@ public sealed partial class MainWindow
                 break;
             case "Help":
                 yield return Item("Keyboard Shortcuts", () => _ = ((IShellHost)this).ShowMessageAsync("Keyboard Shortcuts", ShortcutHelp));
-                yield return Item("About Preview Clone", () => _ = RootGrid.XamlRoot is { } root ? Views.Sheets.ShowAboutAsync(root) : Task.CompletedTask);
+                yield return Item("About Preview", () => _ = RootGrid.XamlRoot is { } root ? Views.Sheets.ShowAboutAsync(root) : Task.CompletedTask);
                 break;
         }
     }

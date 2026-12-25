@@ -94,7 +94,7 @@ internal sealed class PdfByteBuilder
         b.Set(chapter2, $"<< /Title (Chapter 2) /Parent {outlines} 0 R /Prev {chapter1} 0 R /A << /S /GoTo /D [{pageIds[2]} 0 R /Fit] >> >>");
         b.Set(field, $"<< /Type /Annot /Subtype /Widget /FT /Tx /T (customer) /V (Alice) /Rect [72 400 272 430] /F 4 /P {pageIds[1]} 0 R /DA (/Helv 12 Tf 0 g) >>");
         b.Set(catalog, $"<< /Type /Catalog /Pages {pages} 0 R /Outlines {outlines} 0 R /PageMode /UseOutlines /PageLabels << /Nums [0 << /S /r >> 2 << /S /D >>] >> /AcroForm << /Fields [{field} 0 R] /DA (/Helv 0 Tf 0 g) /DR << /Font << /Helv {font} 0 R >> >> >> >>");
-        var info = b.Add("<< /Title (Navigation Test) /Author (Preview Clone) /Subject (Fixtures) /CreationDate (D:20240102030405Z) >>");
+        var info = b.Add("<< /Title (Navigation Test) /Author (Preview) /Subject (Fixtures) /CreationDate (D:20240102030405Z) >>");
         return b.Build(catalog, $" /Info {info} 0 R");
     }
 

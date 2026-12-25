@@ -346,7 +346,7 @@ internal sealed partial class SettingsWindow
         panel.Children.Add(status);
         panel.Children.Add(new TextBlock
         {
-            Text = "The folder gets one file, PreviewClone.signatures.vault, encrypted with AES-256-GCM using a key derived from your passphrase "
+            Text = "The folder gets one file, Preview.signatures.vault, encrypted with AES-256-GCM using a key derived from your passphrase "
                 + "(at least 8 characters). The passphrase itself is never stored; use the same one on your other PCs. "
                 + SignatureVisuals.VisualSignatureNote,
             TextWrapping = TextWrapping.Wrap,

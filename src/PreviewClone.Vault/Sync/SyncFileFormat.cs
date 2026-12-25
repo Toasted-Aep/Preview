@@ -5,7 +5,7 @@ using System.Text;
 namespace PreviewClone.Vault.Sync;
 
 /// <summary>
-/// The encrypted sync file <c>PreviewClone.signatures.vault</c> (M3-DESIGN §7). Layout (little endian):
+/// The encrypted sync file <c>Preview.signatures.vault</c> (M3-DESIGN §7). Layout (little endian):
 /// <code>
 /// offset size
 ///   0     8  magic "PCSIGVLT"
@@ -65,14 +65,14 @@ internal static class SyncFileFormat
         header = null;
         if (file.Length < HeaderSize + TagSize || !file[..8].SequenceEqual(Magic))
         {
-            error = "The sync folder contains a file that is not a Preview Clone signature vault.";
+            error = "The sync folder contains a file that is not a Preview signature vault.";
             return false;
         }
 
         var version = BinaryPrimitives.ReadUInt16LittleEndian(file[8..]);
         if (version != Version || file[10] != KdfPbkdf2Sha256)
         {
-            error = "The signature sync file was written by a newer version of Preview Clone.";
+            error = "The signature sync file was written by a newer version of Preview.";
             return false;
         }
 

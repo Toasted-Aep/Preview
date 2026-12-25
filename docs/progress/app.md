@@ -1,7 +1,7 @@
 # App (WinUI shell) progress — attempt 6 (resumed)
 
 Build: `dotnet build src/PreviewClone.App/PreviewClone.App.csproj --no-restore -p:Platform=x64 -p:BuildProjectReferences=false -nologo -v:quiet`
-Exe: src/PreviewClone.App/bin/x64/Debug/net10.0-windows10.0.26100.0/win-x64/PreviewClone.App.exe [--theme light|dark] [files]
+Exe: src/PreviewClone.App/bin/x64/Debug/net10.0-windows10.0.26100.0/win-x64/Preview.exe [--theme light|dark] [files]
 
 ## Checklist
 - [x] Infrastructure from attempts 1-4 (Canvas tile math/cache/scheduler, Glass seams, Overlay seams, logging, interop, ShellState, DocumentService, BatchActions, SheetPresenter, ThemeResources, CommandLineOptions, App.xaml styles) — compiles clean

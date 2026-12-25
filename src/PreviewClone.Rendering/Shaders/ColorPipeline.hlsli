@@ -1,4 +1,4 @@
-// Preview Clone - Milestone 2 colour pipeline library (included by Canvas.hlsl and ImageCompute.hlsl).
+// Preview - Milestone 2 colour pipeline library (included by Canvas.hlsl and ImageCompute.hlsl).
 //
 // Every function here is a port of a Core CPU reference and is tested against it on WARP:
 //   sRGB transfer            PreviewClone.Core.Color.ColorSpaces (exact IEC 61966-2-1, sign-symmetric, extended past 1)

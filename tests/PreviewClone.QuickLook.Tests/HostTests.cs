@@ -65,13 +65,13 @@ public sealed class HostTests
         var key = @"Software\PreviewClone.Tests\Run-" + Guid.NewGuid().ToString("N");
         try
         {
-            var startup = new RunKeyStartup(@"C:\Program Files\Preview Clone\PreviewClone.App.exe", key);
+            var startup = new RunKeyStartup(@"C:\Program Files\Preview\PreviewClone.App.exe", key);
             Assert.False(await startup.IsEnabledAsync());
             Assert.False(await startup.SetAsync(false));
             Assert.True(await startup.SetAsync(true));
             using (var run = Registry.CurrentUser.OpenSubKey(key)!)
             {
-                Assert.Equal("\"C:\\Program Files\\Preview Clone\\PreviewClone.App.exe\" --background", run.GetValue(run.GetValueNames().Single()));
+                Assert.Equal("\"C:\\Program Files\\Preview\\PreviewClone.App.exe\" --background", run.GetValue(run.GetValueNames().Single()));
             }
 
             Assert.False(await new RunKeyStartup(@"D:\Other\PreviewClone.App.exe", key).IsEnabledAsync()); // a copy that was moved

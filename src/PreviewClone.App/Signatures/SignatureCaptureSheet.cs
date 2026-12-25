@@ -620,7 +620,7 @@ internal sealed class SignatureCaptureSheet
             _cameraMessage.Children.Clear();
             if (ex.Failure == CameraFailure.AccessDenied)
             {
-                AddCameraText("Preview Clone can’t use the camera. Turn on camera access for desktop apps in Settings › Privacy & security › Camera, then try again.");
+                AddCameraText("Preview can’t use the camera. Turn on camera access for desktop apps in Settings › Privacy & security › Camera, then try again.");
                 var link = new HyperlinkButton { Content = "Open camera privacy settings", HorizontalAlignment = HorizontalAlignment.Center };
                 link.Click += (_, _) => UiThread.Guard(() => _ = Windows.System.Launcher.LaunchUriAsync(new Uri("ms-settings:privacy-webcam")));
                 _cameraMessage.Children.Add(link);

@@ -412,7 +412,7 @@ internal static class SamplePdf
 
         objects[section - 1] = $"<< /Title (Section 1.1 Getting started) /Parent {chapters[0]} 0 R /Dest [{pageIds[0]} 0 R /XYZ 72 600 0] >>";
         objects[catalog - 1] = $"<< /Type /Catalog /Pages {pages} 0 R /Outlines {outlines} 0 R /PageMode /UseOutlines >>";
-        var info = Add("<< /Title (Preview Clone sample) /Author (Preview Clone) /Subject (Smoke test) /CreationDate (D:20261203120000Z) >>");
+        var info = Add("<< /Title (Preview sample) /Author (Preview) /Subject (Smoke test) /CreationDate (D:20261203120000Z) >>");
 
         using var output = new MemoryStream();
         void Write(string s) => output.Write(Encoding.Latin1.GetBytes(s));
@@ -437,7 +437,7 @@ internal static class SamplePdf
 
     private static IEnumerable<string> BodyLines(int page)
     {
-        yield return "Preview Clone renders this page through PDFium into the Direct3D 12 canvas.";
+        yield return "Preview renders this page through PDFium into the Direct3D 12 canvas.";
         yield return "Use the sidebar to switch between thumbnails and the table of contents.";
         yield return "The Markup toolbar draws shapes, text and notes over the page.";
         yield return string.Create(CultureInfo.InvariantCulture, $"Searchable sample text: alpha bravo charlie {page + 1}.");

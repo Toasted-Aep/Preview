@@ -170,7 +170,7 @@ public sealed class WatchdogTests(PdfFixture fixture)
         await Assert.ThrowsAsync<PdfNotRespondingException>(() => slow.GetPageTextAsync(0, Ct)).WaitAsync(TimeSpan.FromSeconds(20), Ct);
         Assert.Equal(PdfWorkState.Unavailable, states[^1].State);
         var refused = await Assert.ThrowsAsync<PdfNotRespondingException>(() => other.GetPageTextAsync(0, Ct)).WaitAsync(TimeSpan.FromSeconds(5), Ct);
-        Assert.Contains("until Preview Clone is started again", refused.Message, StringComparison.Ordinal);
+        Assert.Contains("until Preview is started again", refused.Message, StringComparison.Ordinal);
 
         var clock = Stopwatch.StartNew();
         while (true)

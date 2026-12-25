@@ -141,7 +141,7 @@ public sealed class QpdfSecurityService : IPdfSecurityService
         var flavor = arm64 ? "msvc-arm64" : "msvc64";
         var hint = $"AES-256 encryption, decryption and linearization need QPDF, which is not installed. Run "
                    + $"'scripts/Fetch-Qpdf.ps1 -Version {RecommendedVersion}{(arm64 ? " -Flavor msvc-arm64" : string.Empty)}' (or copy the DLLs "
-                   + $"from the bin folder of the official qpdf-<version>-{flavor}.zip release) into '{where}' and restart Preview Clone.";
+                   + $"from the bin folder of the official qpdf-<version>-{flavor}.zip release) into '{where}' and restart Preview.";
         return failure is null ? hint : hint + " Details: " + failure;
     }
 
